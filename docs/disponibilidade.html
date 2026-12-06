@@ -160,17 +160,20 @@
                 <div class="w-full">
                     <span class="inline-block bg-blue-50 text-blue-800 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-3">Pacote publicado em 06/12/2026</span>
                     <h2 class="text-2xl font-bold text-gray-900 mb-2">Transportes — versão 1.0.0 para baixar</h2>
-                    <p class="text-gray-600 mb-3">O pacote do Transportes está publicado na página oficial de releases. É um <strong>arquivo ZIP</strong> para o computador da empresa, com os dados guardados na própria máquina. <strong>Não é instalador <code>.exe</code> nem <code>.msi</code></strong>: você descompacta a pasta e abre pelo lançador que vem nela.</p>
+                    <p class="text-gray-600 mb-3">O pacote do Transportes está publicado na página oficial de releases. É um <strong>arquivo ZIP</strong> para o computador da empresa, com os dados guardados na própria máquina. <strong>Não é instalador <code>.exe</code> nem <code>.msi</code></strong>: você descompacta a pasta e abre pelos lançadores que vêm nela. O ZIP traz a árvore do projeto, <strong>sem o programa compilado e sem o Java embutido</strong> — por isso a montagem na máquina da empresa é combinada com a gente antes do uso.</p>
                     <div class="flex flex-wrap gap-3 mb-6">
                         <a href="https://github.com/chmulato/caracore-transporte-releases/releases/tag/v1.0.0" rel="noopener" class="inline-flex items-center justify-center cso-bg text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition">Baixar a versão 1.0.0</a>
                         <a href="https://github.com/chmulato/caracore-transporte-releases" rel="noopener" class="inline-flex items-center justify-center border-2 border-blue-700 text-blue-800 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">Repositório oficial</a>
                     </div>
                     <h3 class="font-bold text-gray-900 mb-3">O que está no pacote</h3>
                     <ul class="space-y-2 text-sm text-gray-700 mb-6">
-                        <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Arquivo ZIP de 33.300.657 bytes</strong> — 1.134 arquivos, cerca de 42,8 MB descompactados, com os lançadores <code>run-prod.bat</code> (Windows) e <code>run-prod.sh</code> (Linux e macOS).</span></li>
+                        <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Arquivo ZIP de 33.300.657 bytes</strong> — 1.134 arquivos, cerca de 42,8 MB descompactados, com os lançadores <code>cso.bat</code> e <code>run-prod.bat</code> (Windows) e <code>run-prod.sh</code> (Linux).</span></li>
                         <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Dois arquivos de conferência</strong> na mesma release: <code>SHA256SUMS.txt</code> e a assinatura <code>SHA256SUMS.txt.sig</code>.</span></li>
                         <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Canal de atualização</strong> da linha <code>transporte</code> já respondendo com a versão <code>1.0.0</code>.</span></li>
                         <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>O pacote não traz o ambiente Java embutido</strong> e não é instalador: a montagem na máquina da empresa é combinada com a gente antes do uso.</span></li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Na primeira subida o lançador para com um aviso.</strong> Falta gerar o programa: rode <code>mvn -DskipTests package</code> na pasta, com Java 25 e Maven instalados.</span></li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Os lançadores publicados são para Windows e Linux.</strong> Não há lançador para macOS na 1.0.0.</span></li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Aviso automático ao cliente por WhatsApp não está na 1.0.0.</strong> As telas de mensagens vêm no pacote, mas o envio pelo WhatsApp ainda não faz parte da versão.</span></li>
                     </ul>
                     <div class="overflow-x-auto mb-6">
                         <table class="w-full text-sm">
@@ -204,7 +207,7 @@
                         <summary class="font-semibold text-gray-900">Como conferir se o arquivo que baixei é o oficial</summary>
                         <p class="text-sm text-gray-600 mb-2"><strong>1. Calcule o resumo do ZIP.</strong> No Windows PowerShell:</p>
                         <pre class="bg-gray-900 text-gray-300 text-xs px-5 py-4 rounded-lg overflow-x-auto mb-4">Get-FileHash .\cso-transporte-1.0.0.zip -Algorithm SHA256</pre>
-                        <p class="text-sm text-gray-600 mb-2">No Linux ou no macOS:</p>
+                        <p class="text-sm text-gray-600 mb-2">No Linux ou no Git Bash do Windows:</p>
                         <pre class="bg-gray-900 text-gray-300 text-xs px-5 py-4 rounded-lg overflow-x-auto mb-4">sha256sum cso-transporte-1.0.0.zip</pre>
                         <p class="text-sm text-gray-600 mb-4">O valor deve terminar em <code>...24e23783</code>, igual ao da tabela acima.</p>
                         <p class="text-sm text-gray-600 mb-2"><strong>2. Confira os dois arquivos de uma vez.</strong> Baixe o <code>SHA256SUMS.txt</code> para a mesma pasta:</p>
