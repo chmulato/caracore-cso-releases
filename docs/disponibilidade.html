@@ -134,7 +134,7 @@
     <main class="page-shell container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl mx-auto text-center mb-12">
             <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Disponibilidade</h1>
-            <p class="text-lg text-gray-600">O que já dá para usar hoje e onde baixar cada um. A Gestão de Frotas abre no navegador, sem instalar nada; o pacote do Transportes está publicado na página oficial de releases, com os arquivos de conferência.</p>
+            <p class="text-lg text-gray-600">O que já dá para usar hoje e onde baixar cada um. A Gestão de Frotas abre no navegador, sem instalar nada; o Transportes <strong>1.0.0</strong> está publicado na página oficial de releases com <strong>instaladores para Windows e Linux</strong>, pacote ZIP portable e arquivos de conferência — com a homologação em máquina de empresa ainda pendente.</p>
         </div>
 
         <section class="max-w-4xl mx-auto bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-8 mb-8">
@@ -160,19 +160,20 @@
                 <div class="w-full">
                     <span class="inline-block bg-blue-50 text-blue-800 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-3">Pacote publicado em 06/12/2026</span>
                     <h2 class="text-2xl font-bold text-gray-900 mb-2">Transportes — versão 1.0.0 para baixar</h2>
-                    <p class="text-gray-600 mb-3">O pacote do Transportes está publicado na página oficial de releases. É um <strong>arquivo ZIP</strong> para o computador da empresa, com os dados guardados na própria máquina. <strong>Não é instalador <code>.exe</code> nem <code>.msi</code></strong>: você descompacta a pasta e abre pelos lançadores que vêm nela. O ZIP traz a árvore do projeto, <strong>sem o programa compilado e sem o Java embutido</strong> — por isso a montagem na máquina da empresa é combinada com a gente antes do uso.</p>
+                    <p class="text-gray-600 mb-3">A versão 1.0.0 do Transportes está publicada na página oficial de releases com <strong>quatro instaladores</strong> — Windows: <code>.exe</code> e <code>.msi</code>; Linux: <code>.deb</code> e <code>.rpm</code> — e com um <strong>ZIP portable</strong> para quem prefere descompactar e abrir sem instalar. No instalador, o programa já vem montado: abrimos o <code>.deb</code> aqui na loja e o ambiente de execução vai dentro, sem pedir ferramentas de programador. No ZIP, o ambiente Java não vem embutido e a primeira subida é combinada com a gente. Em qualquer caso, a homologação na máquina da empresa ainda não foi feita: baixe, confira o arquivo (passo a passo abaixo) e fale com a gente.</p>
                     <div class="flex flex-wrap gap-3 mb-6">
                         <a href="https://github.com/chmulato/caracore-transporte-releases/releases/tag/v1.0.0" rel="noopener" class="inline-flex items-center justify-center cso-bg text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition">Baixar a versão 1.0.0</a>
                         <a href="https://github.com/chmulato/caracore-transporte-releases" rel="noopener" class="inline-flex items-center justify-center border-2 border-blue-700 text-blue-800 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">Repositório oficial</a>
                     </div>
                     <h3 class="font-bold text-gray-900 mb-3">O que está no pacote</h3>
                     <ul class="space-y-2 text-sm text-gray-700 mb-6">
-                        <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Arquivo ZIP de 33.300.657 bytes</strong> — 1.134 arquivos, cerca de 42,8 MB descompactados, com os lançadores <code>cso.bat</code> e <code>run-prod.bat</code> (Windows) e <code>run-prod.sh</code> (Linux).</span></li>
+                        <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Quatro instaladores</strong> — Windows: setup <code>cso-transporte-1.0.0-windows-setup.exe</code> (103.462.912 bytes) e <code>cso-transporte-1.0.0-windows.msi</code> (102.868.212 bytes); Linux: <code>cso-transporte-1.0.0-linux-amd64.deb</code> (106.821.814 bytes) e <code>cso-transporte-1.0.0-linux-x86_64.rpm</code> (106.883.737 bytes). O <code>.deb</code> foi aberto aqui na loja: programa e ambiente de execução vão dentro, sem pedir ferramentas de programador.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Arquivo ZIP de 33.300.657 bytes (edição portable)</strong> — 1.134 arquivos e 187 pastas, cerca de 42,8 MB descompactados, com os lançadores <code>cso.bat</code> e <code>run-prod.bat</code> (Windows) e <code>run-prod.sh</code> (Linux).</span></li>
                         <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Dois arquivos de conferência</strong> na mesma release: <code>SHA256SUMS.txt</code> e a assinatura <code>SHA256SUMS.txt.sig</code>.</span></li>
-                        <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Canal de atualização</strong> da linha <code>transporte</code> já respondendo com a versão <code>1.0.0</code>.</span></li>
-                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>O pacote não traz o ambiente Java embutido</strong> e não é instalador: a montagem na máquina da empresa é combinada com a gente antes do uso.</span></li>
-                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Na primeira subida o lançador para com um aviso.</strong> Falta gerar o programa: rode <code>mvn -DskipTests package</code> na pasta, com Java 25 e Maven instalados.</span></li>
-                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Os lançadores publicados são para Windows e Linux.</strong> Não há lançador para macOS na 1.0.0.</span></li>
+                        <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Canal de atualização no ar</strong> — a linha Transportes já tem serviço de atualização respondendo com a versão <code>1.0.0</code>.</span></li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>No instalador, o programa já vem montado; no ZIP, não.</strong> A edição ZIP não traz o ambiente Java embutido, e a primeira subida dela é combinada com a gente antes do uso.</span></li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>No ZIP, na primeira subida o lançador para com um aviso na tela</strong>: o programa ainda não foi gerado naquela máquina. Esse preparo usa ferramentas de programador e faz parte da montagem combinada com a gente — não resolva por conta própria antes de falar com o suporte.</span></li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Instaladores e lançadores são para Windows e Linux.</strong> Não há artefato para macOS na 1.0.0.</span></li>
                         <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Aviso automático ao cliente por WhatsApp não está na 1.0.0.</strong> As telas de mensagens vêm no pacote, mas o envio pelo WhatsApp ainda não faz parte da versão.</span></li>
                     </ul>
                     <div class="overflow-x-auto mb-6">
@@ -186,33 +187,53 @@
                             </thead>
                             <tbody>
                                 <tr>
+                                    <td class="px-5 py-4 font-semibold text-gray-900"><code>cso-transporte-1.0.0-windows-setup.exe</code></td>
+                                    <td class="px-5 py-4 text-gray-600">103.462.912 bytes</td>
+                                    <td class="px-5 py-4 text-gray-600"><code>0caddc47a0ad3f05598c39604729ab317da10a21c91b6985839cf94f9c14fb6b</code></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-5 py-4 font-semibold text-gray-900"><code>cso-transporte-1.0.0-windows.msi</code></td>
+                                    <td class="px-5 py-4 text-gray-600">102.868.212 bytes</td>
+                                    <td class="px-5 py-4 text-gray-600"><code>a54414caf69707de8527d51de1756749931e80826011e898649474bd2567ffc5</code></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-5 py-4 font-semibold text-gray-900"><code>cso-transporte-1.0.0-linux-amd64.deb</code></td>
+                                    <td class="px-5 py-4 text-gray-600">106.821.814 bytes</td>
+                                    <td class="px-5 py-4 text-gray-600"><code>b3f67da1c42427def5d2efa01cbf6efb408af205b659ef5bdfb07b87fc1a9faf</code></td>
+                                </tr>
+                                <tr>
+                                    <td class="px-5 py-4 font-semibold text-gray-900"><code>cso-transporte-1.0.0-linux-x86_64.rpm</code></td>
+                                    <td class="px-5 py-4 text-gray-600">106.883.737 bytes</td>
+                                    <td class="px-5 py-4 text-gray-600"><code>7eac11275f0bad4f79592eae3734fd062724239d8d6f8e0e8810de08d784e7c6</code></td>
+                                </tr>
+                                <tr>
                                     <td class="px-5 py-4 font-semibold text-gray-900"><code>cso-transporte-1.0.0.zip</code></td>
                                     <td class="px-5 py-4 text-gray-600">33.300.657 bytes</td>
                                     <td class="px-5 py-4 text-gray-600"><code>b6c701cffef61a18206502169afe5bf8a57242fc5327df5f2a4c697424e23783</code></td>
                                 </tr>
                                 <tr class="bg-blue-50">
                                     <td class="px-5 py-4 font-semibold text-gray-900"><code>SHA256SUMS.txt</code></td>
-                                    <td class="px-5 py-4 text-gray-600">92 bytes</td>
-                                    <td class="px-5 py-4 text-gray-600"><code>e7ca358788968aea1bd6c053da70967b543114b8b620d84c0283c6bb8a4c025c</code></td>
+                                    <td class="px-5 py-4 text-gray-600">502 bytes</td>
+                                    <td class="px-5 py-4 text-gray-600"><code>dc0e58eb418686259073c5eb143a39c69d34e8453576d527126cfc37ab47ad51</code></td>
                                 </tr>
                                 <tr>
                                     <td class="px-5 py-4 font-semibold text-gray-900"><code>SHA256SUMS.txt.sig</code></td>
                                     <td class="px-5 py-4 text-gray-600">64 bytes</td>
-                                    <td class="px-5 py-4 text-gray-600"><code>6732070f3f7eac420086fb9168291568a592ed4ab13ec6f5fe9e3c39ef84f728</code></td>
+                                    <td class="px-5 py-4 text-gray-600"><code>f419f4f2d775170078ce3d73bef100970df9394fef17672a7a17bd649dd45cf6</code></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                     <details class="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6">
                         <summary class="font-semibold text-gray-900">Como conferir se o arquivo que baixei é o oficial</summary>
-                        <p class="text-sm text-gray-600 mb-2"><strong>1. Calcule o resumo do ZIP.</strong> No Windows PowerShell:</p>
+                        <p class="text-sm text-gray-600 mb-2"><strong>1. Calcule o resumo do arquivo baixado</strong> — vale para qualquer um dos sete. No Windows PowerShell:</p>
                         <pre class="bg-gray-900 text-gray-300 text-xs px-5 py-4 rounded-lg overflow-x-auto mb-4">Get-FileHash .\cso-transporte-1.0.0.zip -Algorithm SHA256</pre>
                         <p class="text-sm text-gray-600 mb-2">No Linux ou no Git Bash do Windows:</p>
                         <pre class="bg-gray-900 text-gray-300 text-xs px-5 py-4 rounded-lg overflow-x-auto mb-4">sha256sum cso-transporte-1.0.0.zip</pre>
-                        <p class="text-sm text-gray-600 mb-4">O valor deve terminar em <code>...24e23783</code>, igual ao da tabela acima.</p>
-                        <p class="text-sm text-gray-600 mb-2"><strong>2. Confira os dois arquivos de uma vez.</strong> Baixe o <code>SHA256SUMS.txt</code> para a mesma pasta:</p>
-                        <pre class="bg-gray-900 text-gray-300 text-xs px-5 py-4 rounded-lg overflow-x-auto mb-4">tr -d '\r' &lt; SHA256SUMS.txt | sha256sum -c -</pre>
-                        <p class="text-sm text-gray-600 mb-4">O <code>tr -d '\r'</code> está no comando porque a lista publicada usa a quebra de linha do Windows. Sem ele, o comando procura um arquivo com <code>\r</code> no nome e reclama de um arquivo que existe.</p>
+                        <p class="text-sm text-gray-600 mb-4">Compare com a linha do arquivo na tabela acima — cada um tem o seu valor. No exemplo, o ZIP deve terminar em <code>...24e23783</code>.</p>
+                        <p class="text-sm text-gray-600 mb-2"><strong>2. Confira os cinco arquivos de programa de uma vez.</strong> Baixe o <code>SHA256SUMS.txt</code> para a mesma pasta e rode:</p>
+                        <pre class="bg-gray-900 text-gray-300 text-xs px-5 py-4 rounded-lg overflow-x-auto mb-4">sha256sum -c SHA256SUMS.txt</pre>
+                        <p class="text-sm text-gray-600 mb-4">A lista cobre os cinco arquivos de programa — os quatro instaladores e o ZIP. Ela não confere a si mesma nem à assinatura; se algum arquivo aparecer como em falta, confirme se ele está na mesma pasta.</p>
                         <p class="text-sm text-gray-600 mb-2"><strong>3. Confira a assinatura.</strong> Ela prova que a lista de resumos saiu da Cara Core Informática, e não só que o arquivo está inteiro:</p>
                         <pre class="bg-gray-900 text-gray-300 text-xs px-5 py-4 rounded-lg overflow-x-auto mb-4">printf -- '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAjgvlnSgN5DNaL35vY9D+oAOTHoTRUfvS+JmZq7ZHdKE=\n-----END PUBLIC KEY-----\n' &gt; chave_publica.pem
 openssl dgst -verify chave_publica.pem -signature SHA256SUMS.txt.sig SHA256SUMS.txt</pre>
