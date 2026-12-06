@@ -93,6 +93,18 @@
     }
     </script>
   <link rel="stylesheet" href="assets/vendor/tailwind.css">
+  <style>
+    .release-table { width: 100%; max-width: 100%; table-layout: fixed; border-collapse: collapse; }
+    .release-table th, .release-table td { vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
+    .release-table code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; line-height: 1.6; }
+    .release-table td:nth-child(3) code { font-size: 0.75rem; }
+    .release-table col:nth-child(1) { width: 32%; }
+    .release-table col:nth-child(2) { width: 20%; }
+    .release-table col:nth-child(3) { width: 48%; }
+    @media (max-width: 640px) {
+      .release-table th, .release-table td { padding-left: 1rem; padding-right: 1rem; }
+    }
+  </style>
 </head>
 <body class="smooth-scroll bg-gray-50">
     <nav class="breadcrumb container mx-auto px-4 sm:px-6 lg:px-8 pt-3 text-sm text-gray-600" aria-label="Navegação institucional">
@@ -172,8 +184,13 @@
                         <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Instaladores para Windows e Linux.</strong> Não há artefato para macOS na 1.0.0.</span></li>
                         <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Aviso automático ao cliente por WhatsApp não está na 1.0.0.</strong> As telas de mensagens vêm no programa, mas o envio pelo WhatsApp ainda não faz parte da versão.</span></li>
                     </ul>
-                    <div class="overflow-x-auto mb-6">
-                        <table class="w-full text-sm">
+                    <div class="mb-6">
+                        <table class="w-full text-sm release-table">
+                            <colgroup>
+                                <col>
+                                <col>
+                                <col>
+                            </colgroup>
                             <thead>
                                 <tr class="bg-gray-100">
                                     <th class="text-left px-5 py-3 font-semibold text-gray-900">Arquivo oficial</th>
