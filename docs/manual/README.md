@@ -14,7 +14,8 @@ São duas aplicações distintas, cada uma contratada à parte:
    nada: usa-se no navegador, com conexão.
 2. **CSO Gestão de Transportes** — aplicação para o **computador** da empresa, com base
    local, para operação de entregas, couriers, clientes e preços. A versão atual é a
-   **1.0.0**, publicada em 06/12/2026 como pacote ZIP
+   **1.0.0**, publicada em 06/12/2026 com instaladores para Windows (`.exe` e `.msi`) e
+   Linux (`.deb` e `.rpm`)
    ([release oficial](https://github.com/chmulato/caracore-transporte-releases/releases/tag/v1.0.0)).
 
 ## O que este manual cobre

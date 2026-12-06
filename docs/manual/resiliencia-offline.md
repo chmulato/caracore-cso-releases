@@ -8,17 +8,20 @@ offline nesta frente.
 
 **Gestão de Transportes** roda no computador da empresa, com a base em SQLite na pasta do
 usuário. O trabalho de entregas, couriers, clientes e preços continua com a internet
-desligada; a conexão só é necessária para baixar atualizações e para os recursos que
-falam com serviços externos.
+desligada. A conexão serve para duas coisas: os recursos que falam com serviços externos
+e o aviso de que existe uma versão nova — que **não baixa nem instala nada sozinho**.
 
 ## Como o Transportes se comporta sem conexão
 
-1. Os dados operacionais ficam no arquivo local (`%LOCALAPPDATA%\CaraCore\CSO\data`), e
-   não em um servidor de terceiros.
+1. Os dados operacionais ficam no arquivo local, na pasta de dados do usuário —
+   `%LOCALAPPDATA%\CaraCore\CSO\data` no Windows, `~/.local/share/CaraCore/CSO/data` no
+   Linux — e não em um servidor de terceiros.
 2. Cadastro, consulta e lançamento são processados na própria máquina.
 3. O aviso de "nova versão" fica quieto quando a internet não responde: a falha dessa
    consulta é ignorada de propósito, porque ela não é caminho crítico de nada. O programa
-   segue aberto na versão já instalada.
+   segue aberto na versão já instalada. Quando ele responde, é só informação: **não há
+   download automático nem instalação automática** — baixar e aplicar a atualização é
+   decisão sua, feita pela página da release.
 
 ## O que ainda não existe
 

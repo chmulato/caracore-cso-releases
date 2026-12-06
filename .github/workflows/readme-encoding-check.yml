@@ -1,4 +1,4 @@
-﻿name: README Encoding Check
+name: README Encoding Check
 
 on:
   push:

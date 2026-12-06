@@ -6,9 +6,11 @@
 acessa pelo navegador em `https://cso.caracore.com.br/` — nada fica no computador de quem
 usa.
 
-**Gestão de Transportes** guarda tudo no computador da empresa: base SQLite em
-`%LOCALAPPDATA%\CaraCore\CSO\data` (arquivo `csonline.db`) e registros de execução em
-`%LOCALAPPDATA%\CaraCore\CSO\log`. Não há banco de terceiros no meio do caminho.
+**Gestão de Transportes** guarda tudo no computador da empresa: base SQLite
+(arquivo `csonline.db`) e registros de execução na pasta de dados do usuário — no Windows,
+`%LOCALAPPDATA%\CaraCore\CSO\data` e `%LOCALAPPDATA%\CaraCore\CSO\log`; no Linux,
+`~/.local/share/CaraCore/CSO/data` e `~/.local/share/CaraCore/CSO/log`. Não há banco de
+terceiros no meio do caminho.
 
 Este princípio tem um preço, e ele é honesto: **quem tem acesso à pasta lê a base**. No
 Transportes da versão 1.0.0 não existe criptografia dos dados em repouso — o banco é
@@ -18,14 +20,15 @@ computador onde o programa roda.
 ## O que a versão 1.0.0 do Transportes faz de fato
 
 1. **Senha de administrador.** No primeiro arranque o programa cria o usuário admin. Se
-   ninguém definiu senha, ele gera uma e grava em `data\primeiro-acesso.txt`. Não existe
-   senha padrão fixa embutida.
+   ninguém definiu senha, ele gera uma e grava em `primeiro-acesso.txt`, na pasta de dados
+   do usuário. Não existe senha padrão fixa embutida.
 2. **Troca obrigatória no primeiro acesso.** A senha gerada não serve para sempre: na
    primeira vez, o programa exige que você escolha outra.
 3. **Guarda de destino da base.** Antes de gravar, o programa confirma que o caminho da
    base é o esperado, para não escrever no lugar errado.
-4. **Chave de recuperação.** Junto com a base fica `data\recuperacao-admin.txt`. Se a
-   senha se perder, `recuperar-acesso.bat` usa um código de uso único, que vale poucos
+4. **Chave de recuperação.** Junto com a base, na mesma pasta de dados, fica
+   `recuperacao-admin.txt`. Se a senha se perder, `recuperar-acesso.bat` (ou
+   `recuperar-acesso.sh`, no Linux) usa um código de uso único, que vale poucos
    minutos e é lido na própria máquina — nada é enviado para fora.
 
 ## O que a 1.0.0 não promete
@@ -44,7 +47,8 @@ ponto de contrato antes de implantar — não como recurso que já vem no pacote
 ## Recomendações
 
 1. Restringir o login no computador da operação e não compartilhar a pasta de dados.
-2. Copiar a pasta `%LOCALAPPDATA%\CaraCore\CSO\data` para mídia própria, com
+2. Copiar a pasta de dados do usuário (`%LOCALAPPDATA%\CaraCore\CSO\data`, no Windows, ou
+   `~/.local/share/CaraCore/CSO/data`, no Linux) para mídia própria, com
    periodicidade escrita, e testar a restauração de vez em quando.
 3. Guardar `recuperacao-admin.txt` fora do computador onde o programa roda.
 4. Conferir a integridade do pacote antes de usar (SHA-256 e assinatura), na seção 5 de
