@@ -2,6 +2,36 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-06 - Vitrine Comercial Unificada da Família CSO (Opção A)
+
+### Decisão
+
+1. Registrada a **Opção A**: `caracore-cso-releases` é a vitrine comercial única dos **dois** produtos comerciais da linha CSO — Gestão de Frotas (`cso`) e Gestão de Transportes (`transporte`) — apresentados lado a lado, cada um com seu canal de atualização e seu repositório de releases. As oficinas não levam copy de loja.
+
+### Vitrine (`README.md`)
+
+2. `README.md` reestruturado: tabela comparativa das duas frentes, seção por produto, contrato do canal de atualização e o ritual de verificação de integridade com comandos pronta-cola (Windows PowerShell e Git Bash/Linux/macOS).
+3. Publicados os links medidos nesta data (`200`/`404`/`405` de cada rota, `GET /q/health` = `UP`), a release `v1.0.0` do Transporte com os três assets e seus SHA-256, e a **chave pública Ed25519 oficial** usada na conferência.
+4. Identidade preservada: Cara Core Informática (Campo Largo, PR), local-first com verificação SHA-256 / Ed25519, licença proprietária institucional, canais de suporte e o hostname legado `*.up.railway.app` fora das URLs públicas.
+
+### Verificação de integridade (medida, não presumida)
+
+5. SHA-256 do `.zip` conferido por **quatro vias independentes**: resposta do canal, `SHA256SUMS.txt` publicado, campo `digest` do próprio GitHub e `sha256sum` local do arquivo baixado — todas `b6c701cf…24e23783`.
+6. Achado do ensaio: o `SHA256SUMS.txt` publicado termina em **CRLF**, então `sha256sum -c SHA256SUMS.txt` falha no Git Bash procurando `cso-transporte-1.0.0.zip\r`. A vitrine publica a forma que funciona — `tr -d '\r' < SHA256SUMS.txt | sha256sum -c -` → `OK` — e explica o porquê.
+7. Assinatura conferida offline: `openssl dgst -verify` da pública oficial sobre `SHA256SUMS.txt` → **`Verified OK`**; a pública antiga inválida devolve `Verification failure`, o que descarta conferência vazia.
+8. Varredura do artefato publicado: 1.134 arquivos / 42,8 MB, **0** chaves privadas PEM, credenciais de evidência redigidas (`login-admin.json` = `eyJ<redigido-A59>`) e os 2 JWT restantes são estruturas de teste (`alg HS256`, `sub ADMIN`, `exp 9999999999`).
+
+### Correção de copy
+
+9. O pacote `cso-transporte-1.0.0.zip` **não é instalador**: é o projeto completo com lançadores (`run-prod.bat`/`.sh`, `cso.bat`, `run.bat`, `base-isolada.bat`, `recuperar-acesso.*`, `retencao.bat`). A vitrine diz isso com as entradas medidas; `.exe`/`.msi` seguem sem publicação.
+10. `AGENTS.md` ganha o estado datado de 2026-12-06 e a regra 3 (promessa amarrada ao artefato baixável); o estado de 17/10/2026 fica marcado como **histórico**, sem reescrita.
+11. `PUBLICACAO_CHECKLIST.md` corrigido onde contradiz a casa: caminho do clone (`D:/onedrive/dev/…`) e branch (`main` → `master`), com aviso de que a etiqueta e a release dos passos 3/5/6 só se executam sob autorização.
+
+### Fora desta passada
+
+12. As páginas publicadas em `docs/` (`index.html`, `disponibilidade.html`, `tecnologia.html`) ainda trazem a copy de 17/10/2026 sobre indisponibilidade de download. Realinhamento da Pages é passada própria, autorizada à parte.
+13. Nenhuma release, etiqueta ou variável de ambiente foi criada ou alterada aqui; nenhum comando de deploy foi executado.
+
 ## 2026-10-17 - Transportes com Virtual Tracker: alvo conjunto
 
 ### Relay sem dados de trajeto em Frotas
