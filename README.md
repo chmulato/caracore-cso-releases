@@ -23,7 +23,7 @@ com cada release e em cada resposta do canal de atualização.
 | | **CSO Gestão de Frotas** | **CSO Gestão de Transportes** |
 |---|---|---|
 | id no catálogo do gateway | `cso` | `transporte` |
-| Para que serve | Controle de custos, abastecimento, manutenção e operação de frotas | Roteirização, operação de entregas e gestão de transportes |
+| Para que serve | Controle de custos, abastecimento, manutenção e operação de frotas | Operação de entregas, gestão de couriers, clientes e preços |
 | Como se usa | Aplicação **web**, multiempresa, com equipe e perfis | Aplicação para o computador, com base local |
 | Onde está hoje | https://cso.caracore.com.br/ — **em produção** | Releases oficiais: https://github.com/chmulato/caracore-transporte-releases |
 | Canal de atualização | https://api.caracore.com.br/releases/cso/latest | https://api.caracore.com.br/releases/transporte/latest |
@@ -79,7 +79,11 @@ Página da release: https://github.com/chmulato/caracore-transporte-releases/rel
 `run-prod.sh`, `cso.bat`, `run.bat`, `base-isolada.bat`, `recuperar-acesso.bat`/
 `.sh` e `retencao.bat`. É, portanto, o **pacote do projeto para executar a partir
 da fonte**; **não** é um instalador `.exe`/`.msi` com ambiente de execução
-embutido — esse formato ainda não foi publicado nesta release.
+embutido — esse formato ainda não foi publicado nesta release. Medido no mesmo
+arquivo: **0** `.jar`/`.class` compilados e **0** pasta `runtime/`, então para
+executar a máquina precisa ter o **Java 25** instalado (o lançador `cso.bat`
+avisa quando ele falta). Os dados da empresa ficam em
+`%LOCALAPPDATA%\CaraCore\CSO\data` e os logs em `%LOCALAPPDATA%\CaraCore\CSO\log`.
 
 ## Como verificar a integridade do pacote (SHA-256 + Ed25519)
 

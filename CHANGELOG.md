@@ -2,6 +2,54 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-06 - Páginas publicadas alinhadas ao pacote 1.0.0 (`docs/`)
+
+### O que fechou
+
+1. As páginas da vitrine deixaram de negar o download do Transportes. `docs/index.html`,
+   `docs/disponibilidade.html`, `docs/tecnologia.html` e `docs/canal-feedback.html` passam
+   a dizer o que está medido: a release `v1.0.0` de 06/12/2026 (`draft: false`,
+   `prerelease: false`), o ZIP de 33.300.657 bytes com SHA-256
+   `b6c701cffef61a18206502169afe5bf8a57242fc5327df5f2a4c697424e23783`, o `SHA256SUMS.txt`
+   (92 B) e a assinatura `.sig` (64 B), e o canal `transporte` respondendo `200` com `1.0.0`.
+2. Manual reescrito contra a medição: `docs/manual/instalacao.md` descreve o que se baixa
+   (ZIP, não instalador), o que a máquina precisa ter (**Java 25**, porque o pacote publicado
+   não traz `runtime/` nem artefato compilado), os lançadores (`cso.bat` para janela,
+   `run-prod.bat`/`.sh` para navegador em `http://localhost:8080`), a pasta de dados
+   (`%LOCALAPPDATA%\CaraCore\CSO\data`, arquivo `csonline.db`), a verificação de saúde
+   (`/csonline/api/health`), o arquivo de senha inicial (`data\primeiro-acesso.txt`) e a
+   contingência por `recuperar-acesso.bat`.
+3. `docs/manual/README.md`, `protecao-dados.md` e `resiliencia-offline.md` separaram os dois
+   produtos, que antes eram tratados como um só desktop: **Frotas** é web, com PostgreSQL na
+   nuvem da Cara Core e sem fila offline; **Transportes** é local, com SQLite na máquina da
+   empresa. As versões registradas são as medidas nas oficinas: Frotas Java 21 / Quarkus
+   3.8.2 (`caracore-cso-quarkus`) e Transportes Java 25 / Quarkus 3.32.3 / JavaFX 21.0.1 no
+   módulo de janela (`caracore-cso-transportes`).
+
+### Promessas que saíram por não terem evidência
+
+4. **Criptografia de dados em repouso**: retirada. Não existe implementação de cifra do
+   banco nas fontes principais do Transportes, então o `csonline.db` é legível por quem tem
+   acesso à pasta — o manual agora diz isso e manda restringir o computador da operação.
+5. **Backup automático**: a frase "rotinas de backup local" saiu; não foi medido nenhum
+   backup automático na 1.0.0. O `retencao.bat` é retenção (e roda em simulação por padrão),
+   não cópia de segurança.
+6. **"Validação CVE em 01/04/2026 sem ocorrências"**: removida do manual — não há medição
+   anexada a essa data. No lugar ficou a conferência provável do pacote (SHA-256 + Ed25519).
+7. **Roteirização automática, mapa e rastreamento**: continuam fora da copy. Não há classe
+   `Rota` nem medição de otimização na oficina, e o Virtual Tracker segue em desenvolvimento
+   com alvo conjunto **08/11/2028**.
+
+### Rastreabilidade
+
+8. `docs/sitemap.xml`: os **5** `<lastmod>` passam a **2026-12-06** — são as 5 URLs do mapa
+   e todas foram tocadas neste lote (`/`, `disponibilidade.html`, `tecnologia.html`,
+   `canal-feedback.html` e `manual/`, esta última pelos `.md` que o Docsify renderiza).
+9. Fecha o item 12 do bloco anterior ("Fora desta passada").
+10. Nada foi alterado nas oficinas `caracore-cso-quarkus` e `caracore-cso-transportes` — a
+    leitura nelas foi somente para medir. Nenhuma etiqueta, release, deploy ou variável de
+    ambiente foi criada ou tocada, e nenhum comando foi executado no Railway.
+
 ## 2026-12-06 - Vitrine Comercial Unificada da Família CSO (Opção A)
 
 ### Decisão
@@ -29,7 +77,7 @@ Este arquivo registra alterações relevantes da loja e da documentação de pub
 
 ### Fora desta passada
 
-12. As páginas publicadas em `docs/` (`index.html`, `disponibilidade.html`, `tecnologia.html`) ainda trazem a copy de 17/10/2026 sobre indisponibilidade de download. Realinhamento da Pages é passada própria, autorizada à parte.
+12. As páginas publicadas em `docs/` (`index.html`, `disponibilidade.html`, `tecnologia.html`) ainda trazem a copy de 17/10/2026 sobre indisponibilidade de download. Realinhamento da Pages é passada própria, autorizada à parte. — **Fechado no mesmo dia**, no bloco "Páginas publicadas alinhadas ao pacote 1.0.0 (`docs/`)" acima.
 13. Nenhuma release, etiqueta ou variável de ambiente foi criada ou alterada aqui; nenhum comando de deploy foi executado.
 
 ## 2026-10-17 - Transportes com Virtual Tracker: alvo conjunto
