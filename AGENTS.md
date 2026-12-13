@@ -11,6 +11,17 @@ Esta pasta é a **loja única** das duas frentes do CaraCore CSO:
 | Gestão de Frotas (Web) | `D:\onedrive\dev\caracore-cso-quarkus` | Em produção em cso.caracore.com.br · canal `cso` = `404 no_release` (sem pacote desktop publicado) |
 | Gestão de Transportes (Desktop) | `D:\onedrive\dev\caracore-cso-transportes` | Release **`v1.0.0` publicada** em `chmulato/caracore-transporte-releases` · canal `transporte` = `200 1.0.0` · Virtual Tracker / alvo comercial **08/11/2028** |
 
+## Estado (2026-12-13) — arte de expedição do Transportes na vitrine
+
+- A seção `#roadmap` de `docs/index.html` («Transportes, e o Virtual Tracker depois dele») ganhou a arte de expedição acima do cartão «O que fica claro hoje»: a coluna direita foi embrulhada em `<div class="space-y-6">` e a `figure` usa só o estilo de cartão da casa (`bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden`), com **0** linha de CSS nova; HTML balanceado na conferência de tags (**0** fechamentos inesperados, pilha vazia).
+- Commit **`15d343670960087cd77d3536d4525d96fc095e65`** (pai `a63c75d`, **2** caminhos, **+6/−1**: `docs/index.html` e `docs/assets/img/cso-transportes-produto-v2.png` novo), autor e committer de 2026-12-13 12:10:32 −0300; a arte é **idêntica byte a byte** à da Central de Downloads (`caracore-loja`): PNG **1024×768** RGB, moldura de **6 px** `#1D4ED8`, **986.882 B**, sha256 `4d7eb70d43ed93d69b2e1d0f5877b7798a25c3ce9b638c5456cc2add2c7ea405`.
+- Cena de expedição (caixas etiquetadas, prancheta, balança, fita), **sem mapa, GPS, rota, pessoas ou texto** — a página continua dizendo que o Transportes não faz roteirização automática, não mostra mapa e não rastreia o veículo.
+- Envio: `a63c75d..15d3436` em fast-forward, `ls-remote` == HEAD, `git status --porcelain` **0**, sem `--force`, **0** etiquetas (local e remoto) e **0** releases.
+- Pages `built` no `15d3436`, **25.800 ms**, `created_at` 2026-12-13T15:11:09Z. Prova (cache-buster `?v=15d3436` contra o `max-age=600`): `index.html` **200** / **31.570 B** / sha256 `b8a252a85c6c073ba65ce06e00eecc6e8ef9b5fe1cf45e529dca8ee805af62c3` == blob; o PNG **200** / **986.882 B** == blob; no corpo servido, **1** referência e **1** alt «bancada de expedição».
+- Conferência visual no navegador real (`?v=15d3436`, Chrome via Puppeteer): desktop 1366×900 e celular 390×844, imagem `complete` com 1024×768 naturais nos dois; prints em `%TEMP%\shots\` (temporários).
+- Higiene do lote: CR **0** (`tr -cd '\r' | wc -c`), U+FFFD **0**, `git diff --check` exit **0**, mensagem de commit em ASCII puro.
+- Proteções: só os **2** arquivos do lote; as oficinas (`caracore-cso-quarkus`, `caracore-cso-transportes`) intocadas; sem etiqueta e sem release.
+
 ## Estado (2026-12-06) — Vitrine Comercial Unificada da Família CSO (Opção A)
 
 Decisão do responsável: esta loja apresenta **lado a lado** os dois produtos
