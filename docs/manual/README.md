@@ -30,7 +30,7 @@ São duas aplicações distintas, cada uma contratada à parte:
 | Produto | Oficina | Stack |
 |---|---|---|
 | Gestão de Frotas | `caracore-cso-quarkus` | Java 21 · Quarkus 3.8.2 · **PostgreSQL** na nuvem da Cara Core |
-| Gestão de Transportes | `caracore-cso-transportes` | Java **25** · Quarkus 3.32.3 · interface de janela em JavaFX 21.0.1 · **SQLite local** |
+| Gestão de Transportes | `caracore-cso-transportes` | Java **25** · Quarkus 3.32.3 · SPA Vue 3 em janela desktop via Edge (--app) · **SQLite local** |
 
 O SQLite é o banco da instalação do Transportes na máquina da empresa; o PostgreSQL é o
 banco da Frotas, no servidor da Cara Core. Não há banco de teste em texto de produto.
