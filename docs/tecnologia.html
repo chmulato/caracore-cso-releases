@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tecnologia — CaraCore CSO | Cara Core Informática</title>
-    <meta name="description" content="Como o CSO Courier roda no celular por QR, o que a Gestão de Frotas faz hoje, o pacote 1.0.2 do Transportes já publicado e como o Virtual Tracker é planejado para a integração: alvo conjunto 08/11/2028.">
+    <meta name="description" content="Como o CSO Courier roda no celular por QR, o que a Gestão de Frotas faz hoje, o pacote 1.0.2 do Transportes já publicado e o fluxo por pousos que esta loja chama de Amarelinha.">
     <meta name="keywords" content="tecnologia CSO, CSO Courier, gestão de frota, virtual tracker, transportes desktop">
     <meta name="author" content="Cara Core Informática">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://courier.caracore.com.br/tecnologia.html">
     <meta property="og:title" content="Tecnologia — CaraCore CSO">
-    <meta property="og:description" content="Courier no celular por QR; Frotas no navegador; pacote 1.0.2 do Transportes publicado; Virtual Tracker em desenvolvimento, alvo 08/11/2028.">
+    <meta property="og:description" content="Courier no celular por QR; Frotas no navegador; pacote 1.0.2 do Transportes publicado; Amarelinha é o nome do fluxo por pousos confirmados, sem rastreio contínuo.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://courier.caracore.com.br/tecnologia.html">
     <meta property="og:locale" content="pt_BR">
@@ -33,7 +33,7 @@
       "@id": "https://courier.caracore.com.br/tecnologia.html#webpage",
       "url": "https://courier.caracore.com.br/tecnologia.html",
       "name": "Tecnologia — CaraCore CSO | Cara Core Informática",
-      "description": "Como o CSO Courier roda no celular por QR, o que a Gestão de Frotas faz hoje, o pacote 1.0.2 do Transportes já publicado e como o Virtual Tracker é planejado para a integração: alvo conjunto 08/11/2028.",
+      "description": "Como o CSO Courier roda no celular por QR, o que a Gestão de Frotas faz hoje, o pacote 1.0.2 do Transportes já publicado e o fluxo por pousos que esta loja chama de Amarelinha.",
       "inLanguage": "pt-BR",
       "isPartOf": {
         "@type": "WebSite",
@@ -143,18 +143,17 @@
         <section class="max-w-4xl mx-auto bg-white rounded-2xl border border-gray-200 shadow-sm p-8 mb-8">
             <h2 class="text-2xl font-bold text-gray-900 mb-2">Gestão de Transportes (Desktop) — pacote 1.0.2 publicado</h2>
             <p class="text-gray-600 mb-4">Aplicação que roda no computador da empresa, como retaguarda da operação de entregas. A versão <strong>1.0.2</strong> foi publicada em 23/12/2026 na release oficial com <strong>duas mídias de Windows</strong> — <code>.exe</code> (103.520.256 bytes) e <code>.msi</code> (102.925.674 bytes) — cada uma com o ambiente de execução já dentro: runtime <strong>jlink 25.0.3</strong>, 15 módulos fechados, 57.208.258 bytes, sem pedir Java instalado por fora. A release traz ainda o <code>SHA256SUMS.txt</code> (204 bytes, duas linhas, uma por mídia) e os dois envelopes <strong>Ed25519</strong> <code>transporte-manifest.json</code> e <code>transporte-manifest-mandatory.json</code>, pela chave <code>cso-transporte-release-2026-a</code>. <strong>Nesta versão não existe <code>.zip</code>, <code>.deb</code>, <code>.rpm</code> nem artefato para macOS</strong>: quem opera Linux continua na <strong>1.0.1</strong>, a última com mídia Linux, e não recebe aviso desta versão. Os dados do operador ficam na máquina da empresa — a pasta é indicada por <code>CSO_DATA_DIR</code> no primeiro arranque, porque não vem embutida no instalador. A homologação em máquina de empresa ainda não foi feita, e o passo a passo está no <a href="manual/" class="text-blue-700 underline hover:text-blue-800">manual da loja</a>.</p>
-            <p class="text-gray-600 mb-4">O corte passou no portão <code>mvn clean verify</code> com <strong>1.025 testes em 126 classes</strong>, sem falhas nem ignorados. O que este corte cobre é o despacho e a conferência na máquina da empresa. Ficam fora do pacote: GPS, rastreamento contínuo, roteirização automática de entregas, antifurto, telemetria do motor, aviso automático ao cliente por WhatsApp, emissão de nota fiscal e pacote para macOS; o preço do Virtual Tracker ainda não está definido. <strong>Frotas e Transportes são contratos separados</strong>, cada um com seu plano.</p>
+            <p class="text-gray-600 mb-4">O corte passou no portão <code>mvn clean verify</code> com <strong>1.025 testes em 126 classes</strong>, sem falhas nem ignorados. O que este corte cobre é o despacho e a conferência na máquina da empresa. Ficam fora do pacote: GPS, rastreamento contínuo, roteirização automática de entregas, antifurto, telemetria do motor, aviso automático ao cliente por WhatsApp, emissão de nota fiscal e pacote para macOS. <strong>Frotas e Transportes são contratos separados</strong>, cada um com seu plano.</p>
             <a href="disponibilidade.html" class="inline-flex items-center border-2 border-blue-700 text-blue-800 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">Onde baixar e como conferir o pacote</a>
         </section>
         <section id="virtual-tracker" class="max-w-4xl mx-auto bg-white rounded-2xl border border-gray-200 shadow-sm p-8 mb-8">
-            <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-3">Em desenvolvimento</span>
-            <h2 class="text-2xl font-bold text-gray-900 mb-2">Virtual Tracker — integração e localização</h2>
-            <p class="text-gray-600 mb-4">Capacidade da solução CSO, não terceiro produto: a interface do motorista será servida pela Frotas em HTTPS. O plano prevê criptografia ponta a ponta — o celular protege a localização para que somente a instalação desktop do cliente possa abri-la. A Frotas apenas conecta as partes e encaminha o conteúdo cifrado, sem ler ou armazenar posições, rotas e dados de trânsito.</p>
-            <p class="text-gray-600 mb-4">Chaves privadas de descriptografia ficam somente na instalação desktop. Histórico, mapa e processamento do deslocamento ficam no Transportes. O encaminhamento ainda consome rede e conexões: limites de carga e proteção contra acúmulo fazem parte da validação. Não haverá armazenamento de mensagens de localização na Frotas, nem para envio posterior.</p>
-            <p class="text-gray-600 mb-4">A localização exige conexão com os dois lados, sem armazenamento de pontos ou fila offline no celular. A persistência local no Transportes não torna a telemetria offline. Canal seguro, contrato de integração, privacidade e confiabilidade com tela bloqueada ou em segundo plano ainda exigem definição e validação.</p>
-            <p class="text-gray-600 mb-4">Alvo conjunto <strong>08/11/2028</strong>, sujeito à homologação. Não há promessa de rastreamento contínuo garantido, antifurto ou telemetria do motor. Preços e pacotes ainda não estão definidos.</p>
+            <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-3">Fluxo publicado · localização contínua fora da venda</span>
+            <h2 id="amarelinha" class="text-2xl font-bold text-gray-900 mb-2">Amarelinha — o fluxo do Courier por pousos confirmados</h2>
+            <p class="text-gray-600 mb-4">É o desenho da jornada que já está no ar, célula por célula: <code>1 → [2, 3] → 4 → [5, 6] → 7 → [8, 9] → Céu</code>. Cada célula é um <strong>registro confirmado pelo sistema</strong> — o QR do veículo bipado, a posse aceita com o termo de ciência, o check-in aberto com o hodômetro carregado, o check-out que fecha o turno. As células em par são os pousos que acontecem no mesmo aparelho, um de cada lado da rua: a empresa arma a base, o entregador confirma.</p>
+            <p class="text-gray-600 mb-4">Entre duas células existe um traço pontilhado, e é justamente ali que mora a honestidade da venda: o <strong>trecho sem sinal é um pulo sem rastreio contínuo</strong>. Nada é medido durante o salto e nada fica numa fila do aparelho esperando para sincronizar — a jornada é online, então a confirmação acontece <strong>na parada seguinte com sinal</strong>. O histórico guarda o pouso, não a trilha do percurso.</p>
+            <p class="text-gray-600 mb-4">Amarelinha é o nome desta loja para o fluxo do Courier publicado, e não um produto à parte: não há hardware instalado no veículo, não há posição a cada minuto e não há antifurto ou telemetria do motor. Uma frente de localização cifrada pelo celular existe como estudo técnico na oficina, com as mesmas restrições medidas hoje (conexão dos dois lados, sem fila offline no celular, limite de carga no encaminhamento), mas <strong>não está à venda: sem data publicada e sem preço definido</strong>. Quem precisa de rastreamento contínuo procura outra categoria de produto, e a loja diz isso antes do cadastro.</p>
             <div class="flex flex-wrap gap-3">
-                <a href="https://wa.me/5541999097797?text=Tenho%20interesse%20no%20CSO%20Transportes%20com%20Virtual%20Tracker.%20Quero%20explicar%20como%20funciona%20minha%20empresa." rel="noopener" class="inline-flex items-center cso-bg text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition">Conversar sobre minha operação</a>
+                <a href="https://wa.me/5541999097797?text=Tenho%20interesse%20no%20CaraCore%20CSO.%20Quero%20explicar%20como%20funciona%20minha%20empresa." rel="noopener" class="inline-flex items-center cso-bg text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition">Conversar sobre minha operação</a>
                 <a href="canal-feedback.html" class="inline-flex items-center border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Canal da loja</a>
             </div>
         </section>
@@ -194,7 +193,7 @@
                 <div>
                     <p class="text-white font-bold mb-2">Cara Core Informática</p>
                     <p class="text-sm text-gray-400 mb-3">Gestão de frota no navegador, com o dado no sistema da própria empresa.</p>
-                    <p class="text-sm text-gray-400">CSO Courier publicado. Transportes 1.0.2 publicado (somente Windows). Frotas Web disponível. Virtual Tracker em desenvolvimento, alvo 08/11/2028.</p>
+                    <p class="text-sm text-gray-400">CSO Courier publicado. Transportes 1.0.2 publicado (somente Windows). Frotas Web disponível.</p>
                 </div>
                 <div>
                     <h3 class="text-white font-bold mb-3">Os produtos</h3>

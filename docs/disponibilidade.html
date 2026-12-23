@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Disponibilidade — CaraCore CSO | Cara Core Informática</title>
-    <meta name="description" content="O que já dá para usar hoje: a jornada do motorista por QR no celular (CSO Courier), a Gestão de Frotas no navegador e o pacote do Transportes 1.0.2 para Windows (23/12/2026). A integração com o Virtual Tracker tem alvo em 08/11/2028.">
+    <meta name="description" content="O que já dá para usar hoje: a jornada do motorista por QR no celular (CSO Courier), a Gestão de Frotas no navegador e o pacote do Transportes 1.0.2 para Windows (23/12/2026). O fluxo do Courier é por pousos confirmados, e localização contínua não está à venda: sem data nem preço.">
     <meta name="keywords" content="disponibilidade CSO, CSO Courier no celular, gestão de frota no navegador, transportes 1.0.2 Windows, virtual tracker">
     <meta name="author" content="Cara Core Informática">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://courier.caracore.com.br/disponibilidade.html">
     <meta property="og:title" content="Disponibilidade — CaraCore CSO">
-    <meta property="og:description" content="Disponibilidade do CaraCore CSO: CSO Courier no celular por QR, Frotas Web no navegador sem instalar, e Transportes com pacote 1.0.2 para Windows publicado em 23/12/2026; Virtual Tracker integrado planejado, alvo 08/11/2028.">
+    <meta property="og:description" content="Disponibilidade do CaraCore CSO: CSO Courier no celular por QR, Frotas Web no navegador sem instalar, e Transportes com pacote 1.0.2 para Windows publicado em 23/12/2026; Amarelinha é o nome do fluxo do Courier por pousos confirmados, sem rastreio contínuo.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://courier.caracore.com.br/disponibilidade.html">
     <meta property="og:locale" content="pt_BR">
@@ -32,7 +32,7 @@
       "@type": "SoftwareApplication",
       "name": "CaraCore CSO — Gestão de Frotas",
       "url": "https://courier.caracore.com.br/disponibilidade.html",
-      "description": "Disponibilidade do CaraCore CSO: o CSO Courier abre no celular do motorista por QR, somente com internet; a Gestão de Frotas abre no navegador, sem instalar nada; o pacote do Transportes 1.0.2 para Windows está publicado desde 23/12/2026; a integração com o Virtual Tracker tem alvo em 08/11/2028.",
+      "description": "Disponibilidade do CaraCore CSO: o CSO Courier abre no celular do motorista por QR, somente com internet; a Gestão de Frotas abre no navegador, sem instalar nada; o pacote do Transportes 1.0.2 para Windows está publicado desde 23/12/2026; o fluxo do Courier é uma trilha de pousos confirmados que a loja chama de Amarelinha, e localização contínua não está à venda.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Navegador web",
       "browserRequirements": "Requer conexão com a internet; não há fila offline.",
@@ -205,7 +205,7 @@
                         <li class="flex items-start"><i class="fas fa-check cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Três arquivos de conferência</strong> na mesma release: <code>SHA256SUMS.txt</code> (204 bytes, duas linhas — uma por mídia) e os dois envelopes assinados <code>transporte-manifest.json</code> (1.353 bytes) e <code>transporte-manifest-mandatory.json</code> (1.352 bytes), ambos pela chave <code>cso-transporte-release-2026-a</code>.</span></li>
                         <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Esta versão não traz <code>SHA256SUMS.txt.sig</code>.</strong> A assinatura da lista de resumos não foi gerada para a 1.0.2; o que está assinado nesta versão são os dois envelopes acima.</span></li>
                         <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>Somente Windows.</strong> Não existe <code>.zip</code>, <code>.deb</code> nem <code>.rpm</code> do 1.0.2 no corte, e não há artefato para macOS. Quem opera Linux continua na <strong>1.0.1</strong>, a última versão com mídia Linux.</span></li>
-                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>O canal <code>transporte</code> resolve a 1.0.2</strong> com <code>channel stable</code>, <code>min_supported 1.0.1</code> e <code>mandatory false</code>. Os dois envelopes assinados nomeiam o <code>.msi</code>; o canal achatado do gateway serve o <code>.exe</code>. Os dois são desta release e conferem com o <code>SHA256SUMS.txt</code>.</span></li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>O canal <code>transporte</code> resolve a 1.0.2</strong> — lido em 23/12/2026, o JSON achatado do gateway (200 / 3.003 bytes) traz só <code>appId</code>, <code>version</code>, <code>downloadUrl</code>, <code>sha256</code>, <code>releaseNotes</code> e <code>mandatory false</code>. <code>channel</code> e <code>min_supported</code> <strong>não estão nesse arquivo</strong>: eles constam no <strong>envelope assinado</strong> — os dois manifests trazem <code>min_supported 1.0.1</code> e, dentro do <code>payload</code>, <code>channel stable</code>. Os envelopes nomeiam o <code>.msi</code>; o canal achatado serve o <code>.exe</code>. Os dois são desta release e conferem com o <code>SHA256SUMS.txt</code>.</span></li>
                         <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i><span><strong>No primeiro arranque o programa pede a pasta de dados</strong> (<code>CSO_DATA_DIR</code>): os dados da empresa não vêm embutidos no instalador.</span></li>
                     </ul>
                     <div class="bg-amber-50 border-l-4 border-amber-500 rounded-lg p-5 mb-6">
@@ -268,7 +268,7 @@
                         <p class="text-sm text-gray-500">A conferência prova a <strong>integridade do arquivo</strong>. Ela não diz se o programa atende a sua rotina — para isso, use o canal da loja antes de instalar na operação.</p>
                     </details>
                     <p class="text-sm text-gray-500 mb-4">O Transportes não traz roteirização automática de entregas, mapa, rastreamento do veículo ou antifurto. Ele <strong>não emite NF-e, NFC-e nem NFS-e e não faz apuração fiscal</strong> — quem precisa de documento fiscal continua com o sistema da própria empresa. <strong>Frotas e Transportes são contratos separados</strong>: cada um tem seu plano e o Transportes roda na máquina da empresa.</p>
-                    <p class="text-sm text-gray-500">Virtual Tracker é a capacidade de integração e localização pelo celular do motorista, não um terceiro produto. Ainda está em desenvolvimento, com alvo em <strong>08/11/2028</strong>, sujeito à homologação — não é rastreador GPS e não é antifurto. A localização exige conexão dos dois lados, sem fila offline no celular. Preço e condições comerciais ainda não estão definidos. Dúvidas sobre a instalação, a implantação ou o que ainda não faz: <a href="https://caracore.com.br" rel="noopener" class="text-blue-700 font-semibold underline hover:text-blue-800">caracore.com.br</a> ou o <a href="canal-feedback.html" class="text-blue-700 underline hover:text-blue-800">canal da loja</a>.</p>
+                    <p class="text-sm text-gray-500"><strong>Amarelinha</strong> é o nome desta loja para o fluxo do Courier: os pousos confirmados de bipagem do QR, posse do veículo, check-in e check-out, ligados por trechos sem sinal onde nada é medido — a confirmação vem na parada seguinte com sinal. Não é produto à parte, não é rastreador GPS e não é antifurto: não há hardware no veículo nem posição a cada minuto, e a jornada é online, sem fila offline no celular. Uma frente de localização cifrada existe como estudo técnico na oficina e <strong>não está à venda</strong>: sem data publicada e sem preço definido. Dúvidas sobre a instalação, a implantação ou o que ainda não faz: <a href="https://caracore.com.br" rel="noopener" class="text-blue-700 font-semibold underline hover:text-blue-800">caracore.com.br</a> ou o <a href="canal-feedback.html" class="text-blue-700 underline hover:text-blue-800">canal da loja</a>.</p>
                 </div>
             </div>
         </section>
@@ -285,7 +285,7 @@
                 <div>
                     <p class="text-white font-bold mb-2">Cara Core Informática</p>
                     <p class="text-sm text-gray-400 mb-3">Gestão de frota no navegador, com o dado no sistema da própria empresa.</p>
-                    <p class="text-sm text-gray-400">CSO Courier publicado. Transportes 1.0.2 publicado (somente Windows). Frotas Web disponível. Virtual Tracker em desenvolvimento, alvo 08/11/2028.</p>
+                    <p class="text-sm text-gray-400">CSO Courier publicado. Transportes 1.0.2 publicado (somente Windows). Frotas Web disponível.</p>
                 </div>
                 <div>
                     <h3 class="text-white font-bold mb-3">Os produtos</h3>

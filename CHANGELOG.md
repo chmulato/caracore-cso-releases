@@ -2,7 +2,92 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
-## 2026-12-23 - Funil em quatro passos antes de pedir acesso
+## 2026-12-23 - Amarelinha no lugar dos rótulos legados e o laudo corrigido
+
+### O que mudou
+
+1. **Amarelinha vira a identidade do fluxo publicado**: dentro de `#jornada`, colado ao cartão de
+   honestidade, entrou o bloco **«Amarelinha: o caminho é feito de pousos, não de um fio contínuo»**
+   — selo + **3** parágrafos dizendo que cada célula é um **registro confirmado** (QR bipado, posse
+   aceita, check-in com hodômetro, check-out) e que o **traço pontilhado é o trecho sem sinal**:
+   nada medido, nada em fila, confirmação na parada seguinte. O subtítulo de `#passos` passou a
+   nomear a trilha e o nó `HowTo` do JSON-LD ganhou a mesma cláusula.
+2. **Selo novo, barato e sem rede**: `docs/assets/brand/amarelinha-selo.svg` (**1.821 B**,
+   **9** `<rect>` numerados de 1 a 9 nos pares `[2,3]`, `[5,6]`, `[8,9]`, arco do **Céu** e **6**
+   traços `stroke-dasharray` entre células). Só o namespace `www.w3.org` dentro do arquivo, **0**
+   recurso externo, `role="img"` com `<title>`/`<desc>`, referenciado **1** vez com `alt` de
+   **252 B** e `loading="lazy"`. O destino do QR não se mexeu.
+3. **Rótulos e prazo saem da frente comercial**: `Virtual Tracker` caiu de **15** para **0**
+   ocorrências e `08/11/2028` de **14** para **0** nas **4** páginas, somados «alvo conjunto» (**3 →
+   0**) e `Virtual Check` (já **0**). Saiu o **terceiro botão** do `#roadmap` («Virtual Tracker
+   integrado (alvo 08/11/2028)»), a cláusula de prazo saiu dos **4 rodapés** idênticos, e a seção
+   `#virtual-tracker` de `tecnologia.html` foi **reescrita como Amarelinha** — mantém o `id` legado
+   porque a wiki aponta para ele, ganha `id="amarelinha"` no `<h2>`, troca a etiqueta «Em
+   desenvolvimento» por «Fluxo publicado · localização contínua fora da venda» e desnomeia o texto
+   do botão de WhatsApp. **A data não foi reativada em lugar nenhum.**
+4. **As cinco correções do laudo, todas medidas antes de escrever**: (a) «em tempo real» caiu de
+   **3** para **1** no `index` e só sobrevive no critério negativo de «para quem não serve» — as
+   frases afirmativas agora nomeiam o gateway `api.caracore.com.br` e a confirmação por registro;
+   (b) a legenda do carrossel do Courier saiu de «check-in, **entregas** e hodômetro» para
+   «check-in de posse do veículo, turno aberto e fechado e hodômetro», com a baixa de entregas
+   dita não liberada; (c) «Sem instalar app» virou **«Sem loja de apps»** nas **2** linhas;
+   (d) «Frota de 3 a 50 veículos no plano Corporativo» virou **«até 50 veículos»**, e a faixa
+   «3 a 50» ficou só onde vem «conforme o plano» (meta + **3** frases do Frotas);
+   (e) `disponibilidade.html` deixou de afirmar que o JSON do canal traz `channel` e
+   `min_supported`.
+5. **O canal e o envelope, relidos em 23/12/2026**: `releases/transporte/latest.json` responde
+   **200 / 3.003 B** com **6** chaves — `appId`, `downloadUrl`, `mandatory false`, `releaseNotes`,
+   `sha256`, `version 1.0.2` — e o `downloadUrl` termina em `.exe`. **Não há** `channel` nem
+   `min_supported` nesse arquivo. Os **dois** envelopes assinados trazem `min_supported 1.0.1` no
+   topo e, dentro do `payload` (base64 decodificado na bancada), **`channel stable`** com
+   `min_supported 1.0.1`; os `assets` nomeiam o `.msi`. A linha da página foi reescrita com essa
+   separação e com a leitura datada.
+6. **A ordem do funil e a hierarquia de CTA ficaram intactas**: primário «Ver passo a passo e
+   baixar (1.0.2)» ancorado em `#jornada`, secundário «Já tenho conta da empresa — abrir /jornada/»
+   com o cartão QR de **88×88**, apoio ao CSO Frotas; `1.0.2` somente Windows e `1.0.1` como última
+   mídia Linux seguem ditos. `sitemap.xml` (**5** `<loc>`, **5** `<lastmod>` em 2026-12-23),
+   `robots.txt`, `CNAME` e os demais assets intocados.
+
+### Números e portões
+
+- **Base**: `25664aa` (o `HEAD` da perna anterior, já publicado). **Diff**: **7** caminhos,
+  **+158/−31** no total — **4** páginas, **1** asset novo, `AGENTS.md` **+2/−0** (regras **9** e
+  **10**) e este bloco.
+- **Por arquivo** (linhas | bytes): `docs/index.html` **+21/−10** (689 → **700** linhas,
+  62.411 → **64.470 B**), `docs/tecnologia.html` **+11/−12** (240 → **239**, 25.047 → **25.158 B**),
+  `docs/disponibilidade.html` **+6/−6** (331, 31.525 → **32.204 B**), `docs/canal-feedback.html`
+  **+2/−2** (196, 15.775 → **15.874 B**), `amarelinha-selo.svg` **0/31** (**1.821 B** novo).
+- **Fatos preservados** (HEAD | agora, somando as 4 páginas): `1.0.2` **25 | 25**, `1.0.1` **5 | 5**,
+  hodômetro **8 | 9**, CSV **4 | 4**, `Corporativo` **10 | 10**, `ENTREGADOR` **6 | 6**,
+  `CSO Jornada` **1 | 1**, «12 h» **2 | 2**, «apenas arquivos estáticos» **1 | 1**, «não salva
+  dado» **1 | 1**, `cso-qr-card` **2 | 2**, `id="jornada"` **1 | 1**, `familia` **41 | 41**,
+  coparticipação **3 | 3**, `R$ 79,90/mês` **3 | 3**, `cso-transp.caracore` **0 | 0**.
+- **Estaticamente**: **55 verdes x 0 vermelhos** na bateria do lote (rótulos aposentados,
+  identidade por página, as cinco correções, selo, funil e destino do QR, JSON-LD parseável nas
+  **4** páginas, stack de tags **0|0**, CR **0** / BOM **0** / U+FFFD **0** nos **5** arquivos).
+  Controle negativo: a mesma bateria contra `25664aa` dá **17 vermelhos** e **para por ENOENT** na
+  seção do selo — o asset não existe na base, prova de que ele é novo.
+- **Chromium** (bancada, `file://`, 4 páginas x 5 larguras = **20** células): placar idêntico nas
+  duas pernas — **17 verdes x 3 vermelhos**, `overflowX = 0` em todas, **0** imagem quebrada,
+  **1** `<h1>`, QR **88×88**, `#passos` presente. Os **3** vermelhos são contagem de ofensores e
+  batem com a base: **13** em `index` a 320/390 e **15** em `tecnologia` a 320, **todos dentro de
+  container com rolagem horizontal** (`13/13` e `15/15`, `semRolha = 0`), herança das tabelas
+  `table.w-full` em `overflow-x-auto`, não deste lote.
+- **Selo renderizado**: natural **120x250** e caixa **120x250** nas quatro larguras (320/390/768/
+  1280), célula da grade **288 px** a 320, coluna de texto **238 → 475 px**, `overflow = 0`.
+- **A dobra não estourou** (medido contra a base em 390x844 e 1280x800): o CTA primário continua em
+  **702 px** e **489 px** — **delta 0** nas duas pernas; `#passos` desceu **+145 px** a 390 e
+  **+56 px** a 1280 (legendas do carrossel mais longas), o topo do selo cai em **7.139 px** a 390 e
+  **4.326 px** a 1280, e o documento cresceu **+849 px** / **+426 px**.
+- **Fora do lote, nomeado**: `docs/manual/*.md` e o `README.md` da raiz seguem citando a trilha
+  interna com data — documentação de bastidor, não superfície comercial destas **4** páginas; a
+  wiki (`caracore-wiki/docs/projeto-cso.html`) ainda usa o rótulo antigo e aponta para
+  `#virtual-tracker`, que por isso foi preservado.
+- **Proteções**: **0** `git add -A`, **0** `--force`, **0** etiqueta, **0** release, **0** binário,
+  **0** workflow disparado, **0** chave lida, `E:\CC_KEYS` nunca acessado, canal `transporte` só
+  lido por HTTP, `caracore-cso-quarkus` intocado.
+
+
 
 ### O que mudou
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 250" width="120" height="250" role="img" aria-labelledby="am-t am-d">
+  <title id="am-t">Amarelinha: o fluxo do CSO Courier por pousos confirmados</title>
+  <desc id="am-d">Tabuleiro de amarelinha com as celulas 1, 2 e 3, 4, 5 e 6, 7, 8 e 9 e o Ceu. Cada celula e um registro confirmado; os tracos entrecelulas sao o trecho sem sinal, onde nada e medido nem enfileirado.</desc>
+  <g fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round">
+    <path d="M60 210v10M60 176v10M60 142v10M60 108v10M60 74v10M60 40v10"/>
+  </g>
+  <g fill="#ffffff" stroke="#0b2545" stroke-width="3" stroke-linejoin="round">
+    <rect x="40" y="220" width="40" height="24" rx="5"/>
+    <rect x="16" y="186" width="40" height="24" rx="5"/>
+    <rect x="64" y="186" width="40" height="24" rx="5"/>
+    <rect x="40" y="152" width="40" height="24" rx="5"/>
+    <rect x="16" y="118" width="40" height="24" rx="5"/>
+    <rect x="64" y="118" width="40" height="24" rx="5"/>
+    <rect x="40" y="84" width="40" height="24" rx="5"/>
+    <rect x="16" y="50" width="40" height="24" rx="5"/>
+    <rect x="64" y="50" width="40" height="24" rx="5"/>
+  </g>
+  <path d="M20 40a40 36 0 0 1 80 0z" fill="#e8f0ff" stroke="#0b2545" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#0b2545" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <text x="60" y="237">1</text>
+    <text x="36" y="203">2</text>
+    <text x="84" y="203">3</text>
+    <text x="60" y="169">4</text>
+    <text x="36" y="135">5</text>
+    <text x="84" y="135">6</text>
+    <text x="60" y="101">7</text>
+    <text x="36" y="67">8</text>
+    <text x="84" y="67">9</text>
+    <text x="60" y="28" font-size="11" letter-spacing="1">CEU</text>
+  </g>
+</svg>
