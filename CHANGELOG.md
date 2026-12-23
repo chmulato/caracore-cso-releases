@@ -2,6 +2,54 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-23 - Copy de venda afirmativa e os três CTAs na vitrine do Courier
+
+### O que mudou
+
+1. **Tom afirmativo na entrada**: `meta description`, `og:description`, `twitter:description`
+   e o `description` do JSON-LD passaram a dizer o diferencial em vez da negação — controle de
+   jornada e confirmação de posse do veículo e da carga pela **coparticipação de quem dirige**,
+   por QR no navegador, sem hardware instalado. O eyebrow do herói saiu de «PWA instalável» para
+   «CSO Courier · controle de jornada no celular de quem dirige», e o parágrafo que chamava o
+   produto de «aplicativo que o motorista instala» saiu da dobra.
+2. **Os três CTAs do pedido**: principal `Abrir jornada no celular` (3 ocorrências — cabeçalho,
+   herói e bloco final) para `https://cso.caracore.com.br/jornada/`, com o cartão
+   `.cso-qr-card` (88 px) subido para dentro do herói e a microcopy «Sem instalar app ·
+   operação online-only»; secundário `Baixar retaguarda Windows (1.0.2)` (3 ocorrências, com
+   «Linux continua na 1.0.1» ao lado); apoio `Suporte técnico direto (R$ 79,90/mês)` (1),
+   apontando para `canal-feedback.html`. Nenhum link de `1.0.0`/`1.0.1` como versão atual:
+   **18** ocorrências de `1.0.2` e **0** de `1.0.0`.
+3. **Filtro de mercado como encaixe, não como auto-negação**: o cartão «O que o CSO Courier não
+   faz» virou o par «Para quem serve» (4 itens) × «Para quem não serve» (3 itens, aberto por
+   «Falamos antes do cadastro, para ninguém perder tempo») mais o cartão «O que mais está medido
+   hoje», que recebeu os fatos que estavam no cartão antigo — cache só de estáticos, jornada
+   auto-encerrada em 12 h com trilha de auditoria, e o parágrafo «Quando liberado» da baixa de
+   entregas e do gateway. **0** perdas de fato na conferência contra o `HEAD` (hodômetro,
+   ENTREGADOR, Corporativo, 3 a 50, CSV, 12 h, `api.caracore.com.br`, 08/11/2028, 1.0.1/1.0.2).
+4. **Copy defensiva removida por medida** (novo | HEAD): «Nenhum plano inclui Transportes nem
+   Virtual Tracker» **0 | 1**, «Não atendemos ligações» **0 | 1**, «Instale o aplicativo» **0 | 1**,
+   «não é o preço do» **0 | 1**, «aplicativo que o motorista instala» **0 | 1**. As irmãs
+   `disponibilidade.html` e `tecnologia.html` perderam cada uma a frase «Contratar a Frotas não
+   inclui o Transportes» — **0** ocorrências de «não inclui» nas quatro páginas. O passo 1 do
+   `#jornada` passou a «Abra o link no celular», porque o navegador oferece instalar e o app se
+   chama CSO Jornada: a promessa «sem instalar app» e o PWA instalável convivem.
+5. **Classe inerte do lote, corrigida antes do push**: o grid novo pedia `mt-12`, ausente do
+   `tailwind.css` vendorizado (medido no bundle, não por palpite); virou `mt-8`. As outras
+   ausências achadas no censo (`space-y-6`, `overflow-hidden`, `font-mono`, `h-auto`, `mr-4`,
+   `mt-10`, `sm:text-4xl` e os quatro ícones `fa-qrcode`/`fa-gauge`/`fa-file-signature`/
+   `fa-van-shuttle`) são preexistência nomeada — **0** classes e **0** ícones inertes novos
+   entraram neste lote.
+6. **Portões**: `overflow-x` **0** e **0** ofensores fora de contêiner com rolagem nas 5 larguras
+   320/390/768/1024/1280 do `index.html` editado, **0** imagem quebrada, **1** `<h1>`,
+   **0** erro de console; A/B nas 16 células (4 páginas × 320/390/768/1280) do `HEAD` contra o
+   editado deu **13 verdes × 3 vermelhos** nos dois lados, com as mesmas 3 células vermelhas
+   (colunas de tabela dentro de `.overflow-x-auto`) — sem regressão. Pilha de tags fechada
+   (**0** erros), CR **0**, BOM **0**, U+FFFD **0**, `git diff --check` **rc 0**.
+7. **Intocados**: `docs/sitemap.xml` (já com os 5 `<loc>` em `2026-12-23`), `docs/robots.txt`,
+   `docs/CNAME`, os quatro `.html` restantes, o `assets/`, os manuais, nenhum binário, etiqueta,
+   release, workflow ou chave; `E:\CC_KEYS` nunca acessado; nenhum registro datado anterior
+   reescrito — aqui só a linha nova entra.
+
 ## 2026-12-23 - Carrossel entra no bloco azul do herói: uma seção só na entrada
 
 ### O que mudou
