@@ -1,142 +1,142 @@
-# Instalação e uso dos dois produtos CSO
+# Instalação e uso das frentes CSO
 
-São duas aplicações: a **Gestão de Frotas** roda no navegador, sem instalar nada; a
-**Gestão de Transportes** roda no computador da empresa e chega pelo **instalador** do
-seu sistema (Windows ou Linux), com o ambiente Java já dentro. A release traz ainda um
-pacote `.zip` técnico, de bastidor, para quem vai montar o ambiente — não é o caminho de
-quem quer usar o programa.
+São três frentes, com dois caminhos de instalação:
 
-## 1. Gestão de Frotas — não se instala
+- **CSO Courier** — PWA no celular do motorista, em `https://cso.caracore.com.br/jornada/`.
+  Não há arquivo para baixar: instala-se pelo próprio navegador. Só funciona com internet.
+- **CSO Gestão de Frotas** — aplicação **web** em `https://cso.caracore.com.br/`. Não se
+  instala nada: usa-se no navegador, com conexão.
+- **CSO Gestão de Transportes** — aplicação para o **computador** da empresa, que chega
+  pelo **instalador** do Windows, com o ambiente Java já dentro.
+
+## 1. CSO Courier — instala pelo navegador
+
+1. Abra `https://cso.caracore.com.br/jornada/` no celular.
+2. Instale pelo menu do navegador ("Instalar aplicativo" ou "Adicionar à tela inicial"). O
+   aplicativo se apresenta como **CaraCore CSO — Jornada**, nome curto **CSO Jornada**.
+3. Entre com a conta da empresa. Só entra quem está em plano **Corporativo** com perfil
+   **ENTREGADOR** e aceita o termo de ciência.
+4. Leia o QR do veículo para abrir a jornada (check-in) e fechá-la (check-out). O odômetro
+   do veículo chega carregado no check-in; o fechamento mostra os km rodados da jornada.
+
+**Só com internet.** O aparelho guarda apenas arquivos estáticos (cache
+`cso-jornada-estatico-v6`, nove arquivos) e nenhum dado de negócio fica gravado no
+celular — não há fila offline de jornada. Não é GPS e não é antifurto. A baixa de
+entregas por QR ainda não está liberada.
+
+## 2. Gestão de Frotas — não se instala
 
 1. Acesse https://cso.caracore.com.br/ no navegador (computador ou celular).
 2. Entre com a sua conta ou comece grátis no formulário de cadastro.
 3. Não há instalador, pasta de programa ou arquivo local de banco para a Frotas: o
    dado fica no servidor da Cara Core e a operação precisa de conexão.
 
-## 2. Gestão de Transportes — o que você baixa
+## 3. Gestão de Transportes — o que você baixa
 
-A versão **1.0.0** está publicada em
-https://github.com/chmulato/caracore-transporte-releases/releases/tag/v1.0.0 com quatro
-instaladores prontos, um pacote técnico e dois arquivos de conferência:
+A versão **1.0.2** foi publicada em 23/12/2026 em
+https://github.com/chmulato/caracore-transporte-releases/releases/tag/v1.0.2 com
+**duas mídias de Windows** e três arquivos de conferência:
 
-| Arquivo | O que é |
-|---|---|
-| `cso-transporte-1.0.0-windows-setup.exe` | instalador do Windows (103.462.912 bytes) |
-| `cso-transporte-1.0.0-windows.msi` | instalador alternativo do Windows, no formato MSI (102.868.212 bytes) |
-| `cso-transporte-1.0.0-linux-amd64.deb` | instalador do Linux no formato Debian (106.821.814 bytes) |
-| `cso-transporte-1.0.0-linux-x86_64.rpm` | instalador do Linux no formato RPM (106.883.737 bytes) |
-| `cso-transporte-1.0.0.zip` | pacote técnico de bastidor: a árvore do projeto com os lançadores (33.300.657 bytes, 42,8 MB descompactado), **sem o programa compilado e sem o Java dentro** — não é instalador |
-| `SHA256SUMS.txt` | lista com o resumo digital (SHA-256) dos cinco arquivos de programa |
-| `SHA256SUMS.txt.sig` | assinatura Ed25519 dessa lista, para conferir que ela é oficial |
+| Arquivo | Bytes | O que é |
+|---|---|---|
+| `cso-transporte-1.0.2-windows-setup.exe` | 103.520.256 | instalador do Windows |
+| `cso-transporte-1.0.2-windows.msi` | 102.925.674 | instalador alternativo do Windows, no formato MSI |
+| `SHA256SUMS.txt` | 204 | lista com o resumo digital (SHA-256) das duas mídias, uma linha por mídia |
+| `transporte-manifest.json` | 1.353 | envelope assinado Ed25519, `mandatory false` |
+| `transporte-manifest-mandatory.json` | 1.352 | envelope assinado Ed25519, `mandatory true` |
 
-Não há artefato para macOS na 1.0.0. O `.deb` foi aberto e conferido nesta loja: o
-programa e o ambiente de execução vão dentro dele, sem pedir ferramentas de
-programador. Os demais instaladores saem da mesma linha de empacotamento e seguem
-sem abertura nesta loja.
+**Nesta versão não existe `.zip`, `.deb`, `.rpm` nem artefato para macOS.** Quem opera
+Linux continua na **1.0.1**, a última com mídia Linux, e não recebe aviso desta versão.
 
-## 3. O que é preciso ter na máquina
+O Java vem embutido no pacote: runtime `jlink` **25.0.3**, 15 módulos fechados,
+57.208.258 bytes. Não é preciso instalar Java nem Maven. Os dados do operador ficam na
+máquina da empresa — a pasta é indicada por `CSO_DATA_DIR` no primeiro arranque, porque
+não vem embutida no instalador.
+
+O canal `transporte` em
+https://api.caracore.com.br/releases/transporte/latest.json resolve a 1.0.2 com
+`channel stable`, `mandatory false` e `min_supported 1.0.1`. Os dois envelopes assinados
+nomeiam o `.msi`; o canal achatado do gateway serve o `.exe`, porque escolhe o primeiro
+arquivo em ordem alfabética que case com `zip|exe|msi`. Os dois são desta release e
+conferem com o `SHA256SUMS.txt`.
+
+## 4. O que é preciso ter na máquina
 
 **Pelo instalador:** nada além do próprio instalador — não se pede Maven nem Java
 instalado. O `.exe` e o `.msi` ainda não têm assinatura Authenticode comercial, então o
 Windows pode mostrar alerta de editor desconhecido na primeira execução: não desative o
-SmartScreen nem o antivírus, confira o resumo do arquivo (seção 5) e siga. Homologação em
+SmartScreen nem o antivírus, confira o resumo do arquivo (seção 6) e siga. Homologação em
 máquina de empresa ainda pendente: instale, confira o arquivo e fale com a gente antes de
 colocar na operação.
 
-**Pelo pacote técnico `.zip` (Windows 10 ou 11, 64 bits, ou Linux):**
+## 5. Passo a passo
 
-1. **Java 25** e **Maven** instalados. O ZIP não traz o ambiente Java embutido nem
-   o programa compilado: na primeira subida, o lançador avisa e pede
-   `mvn -DskipTests package` na pasta do programa. Se o Java faltar, o próprio
-   lançador avisa.
-2. Espaço em disco: o conteúdo descompactado ocupa cerca de 42,8 MB. O banco de
-   dados da empresa cresce com o uso e fica separado, na pasta de dados do usuário.
+1. Baixe a mídia do seu formato (`.exe` ou `.msi`) na página oficial da release.
+2. Confira o resumo digital antes de abrir o arquivo (seção 6).
+3. Execute o instalador e siga o assistente. Abra o programa pelo atalho que a instalação
+   cria e informe a pasta de dados (`CSO_DATA_DIR`) no primeiro arranque.
 
-## 4. Passo a passo
+**Caminho do pacote técnico `.zip`: não existe mais nesta versão.** Até a 1.0.1 o
+repositório trazia um ZIP de bastidor com `cso.bat` e `run-prod.bat`, em que era preciso
+ter Java 25 e Maven instalados e rodar `mvn -DskipTests package` antes de abrir. A 1.0.2
+não publica esse pacote, e o caminho não está mais disponível.
 
-1. Baixe os arquivos da página oficial da release.
-2. Confira o resumo digital antes de abrir qualquer um (seção 5).
-
-**Pelo instalador:** execute o arquivo do seu sistema e siga o assistente. Abra o
-programa pelo atalho que a instalação cria.
-
-**Pelo pacote técnico `.zip`:**
-
-1. Descompacte o ZIP em uma pasta sua, por exemplo `C:\CaraCore\CSO-Transporte`.
-2. Na primeira vez, gere o programa: abra um terminal nessa pasta e rode
-   `mvn -DskipTests package`. Sem esse passo, os lançadores respondem que o artefato de
-   produção não foi encontrado e param — é o aviso de que a montagem ainda não foi feita.
-3. Nessa pasta, dê dois cliques em **`cso.bat`** — ele sobe o programa, abre a janela
-   da interface e fecha tudo quando você fecha a janela. Se preferir usar o navegador
-   de sempre, use **`run-prod.bat`** e abra `http://localhost:8080`.
-
-**Na primeira subida, em qualquer caminho**, o programa cria o usuário
-**administrador**. Se você não definiu senha nenhuma, ele gera uma e grava em
-**`primeiro-acesso.txt`**, na pasta de dados do usuário (seção 6): entre com essa senha e
-troque-a na tela que aparece (a troca é obrigatória). Guarde também o conteúdo de
-**`recuperacao-admin.txt`**, na mesma pasta — é a chave que resgata o acesso se a senha se
-perder.
-
-## 5. Conferir se o arquivo baixado é o oficial
+## 6. Conferir se o arquivo baixado é o oficial
 
 **PowerShell (Windows):**
 
 ```powershell
-Get-FileHash .\cso-transporte-1.0.0-windows-setup.exe -Algorithm SHA256
+Get-FileHash .\cso-transporte-1.0.2-windows-setup.exe -Algorithm SHA256
 ```
 
-**Git Bash / Linux:**
+**Git Bash:**
 
 ```bash
-sha256sum cso-transporte-1.0.0-windows-setup.exe
+sha256sum cso-transporte-1.0.2-windows-setup.exe
 sha256sum -c SHA256SUMS.txt
 ```
 
-O valor esperado de cada arquivo:
+O valor esperado de cada mídia:
 
-- `cso-transporte-1.0.0-windows-setup.exe` — `0caddc47a0ad3f05598c39604729ab317da10a21c91b6985839cf94f9c14fb6b`
-- `cso-transporte-1.0.0-windows.msi` — `a54414caf69707de8527d51de1756749931e80826011e898649474bd2567ffc5`
-- `cso-transporte-1.0.0-linux-amd64.deb` — `b3f67da1c42427def5d2efa01cbf6efb408af205b659ef5bdfb07b87fc1a9faf`
-- `cso-transporte-1.0.0-linux-x86_64.rpm` — `7eac11275f0bad4f79592eae3734fd062724239d8d6f8e0e8810de08d784e7c6`
-- `cso-transporte-1.0.0.zip` (pacote técnico) — `b6c701cffef61a18206502169afe5bf8a57242fc5327df5f2a4c697424e23783`
+- `cso-transporte-1.0.2-windows-setup.exe` — `4b404610ac26c7f93e10f357530c4c843708ccee7cfa23e5297629d39d6b5910`
+- `cso-transporte-1.0.2-windows.msi` — `3b722e470e567201d453c0b059d6951c84d0b4017d3a5db2750d6e476f81fda0`
 
-A lista cobre os cinco arquivos de programa — os quatro instaladores e o pacote técnico — e não
-confere a si mesma nem à assinatura.
+A lista da 1.0.2 tem **duas linhas**, uma por mídia, e não confere a si mesma nem aos
+envelopes assinados.
 
-Para conferir também a assinatura, salve a chave pública oficial em
-`chave_publica.pem` e rode:
+**Sobre a assinatura:** a 1.0.2 **não traz** `SHA256SUMS.txt.sig` — a assinatura do
+somatório não foi gerada para este corte. O que está assinado são os dois envelopes
+`transporte-manifest.json` e `transporte-manifest-mandatory.json`, Ed25519, pela chave
+`cso-transporte-release-2026-a`; a conferência é feita pelo script de publicação, antes
+de a release subir. Não há comando de verificação publicado para o cliente, então não há
+aqui um passo executável de checagem de assinatura. Quem precisar confirmar a origem da
+release deve falar pelo canal da loja.
 
-```bash
-openssl dgst -verify chave_publica.pem -signature SHA256SUMS.txt.sig SHA256SUMS.txt
-```
-
-A resposta deve ser `Verified OK`. A chave pública está no `README.md` desta vitrine.
-
-## 6. Depois de abrir, o que conferir
+## 7. Depois de abrir, o que conferir
 
 1. A janela da interface abre sem mensagem de erro e pede login.
-2. O banco local existe na pasta de dados do usuário (arquivo `csonline.db`) e os logs na
-   pasta de log ao lado dela:
-   - **Windows:** `%LOCALAPPDATA%\CaraCore\CSO\data` e `%LOCALAPPDATA%\CaraCore\CSO\log`
-   - **Linux:** `~/.local/share/CaraCore/CSO/data` e `~/.local/share/CaraCore/CSO/log`
-3. A verificação de saúde responde no endereço `http://localhost:8080/csonline/api/health`.
+2. O banco local existe na pasta de dados indicada e os logs na pasta de log ao lado dela.
 
-Se o `csonline.db` não aparece na pasta de dados, o programa não está usando a base da
-empresa — confirme por qual lançador você abriu.
+> **Medido no pacote 1.0.0 e ainda não re-conferido no 1.0.2 (23/12/2026):** os caminhos
+> `%LOCALAPPDATA%\CaraCore\CSO\data` e `%LOCALAPPDATA%\CaraCore\CSO\log` no Windows
+> (`~/.local/share/CaraCore/CSO/...` no Linux) e a verificação de saúde em
+> `http://localhost:8080/csonline/api/health`. Na 1.0.2 a pasta de dados passa a ser
+> indicada por `CSO_DATA_DIR` no primeiro arranque, então o caminho padrão pode não se
+> aplicar. Confirme na tela do programa antes de documentar o caminho da sua operação.
 
-## 7. Se você perdeu a senha do administrador
+## 8. Se você perdeu a senha do administrador
 
-Use **`recuperar-acesso.bat`** na pasta do programa (pacote técnico `.zip`; no Linux,
-**`recuperar-acesso.sh`**), no computador onde o
-CSO roda. Ele gera um código de uso único, válido por poucos minutos, e não abre segunda
-instância do programa — com o programa já fechado, nada acontece. No caminho do
-instalador, a recuperação equivalente segue sem homologação nesta loja.
+> **Medido no pacote 1.0.0 e ainda não re-conferido no 1.0.2 (23/12/2026):** o
+> **`recuperar-acesso.bat`** (ou `.sh` no Linux) da pasta do programa gera um código de
+> uso único, válido por poucos minutos, e não abre segunda instância. Esse script vinha no
+> pacote técnico `.zip`, que **não existe mais na 1.0.2**; se a recuperação pelo
+> instalador seguir sem homologação nesta loja, fale com a gente antes de perder o acesso.
 
-## 8. O que o Transportes não faz hoje
+## 9. O que o Transportes não faz hoje
 
 Sem GPS, sem rastreamento do veículo, sem antifurto, sem roteirização automática de
-entregas, sem aviso automático ao cliente por WhatsApp e sem nota fiscal. O pacote traz
-as telas de mensagens, mas o envio pelo WhatsApp ainda não está na 1.0.0. O Virtual
-Tracker (acompanhar o motorista pelo celular, com o trajeto cifrado) está em
-desenvolvimento, alvo conjunto **08/11/2028**, ainda sem preço. Contratar a Frotas não
-inclui o Transportes: cada um é contratado à parte.
+entregas, sem aviso automático ao cliente por WhatsApp, sem emissão de nota fiscal
+(NF-e, NFC-e, NFS-e) e sem apuração fiscal. O Virtual Tracker (acompanhar o motorista pelo
+celular, com o trajeto cifrado) está em desenvolvimento, alvo conjunto **08/11/2028**,
+ainda sem preço. Contratar a Frotas não inclui o Transportes: cada um é contratado à
+parte.

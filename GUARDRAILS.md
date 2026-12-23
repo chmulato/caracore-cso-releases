@@ -4,7 +4,7 @@
 
 ## 1. Papel deste repositório
 
-- **Superfície:** loja única do CSO (`cso-transp.caracore.com.br`), com Frotas e Transportes lado a lado, publicada por `docs/` — frente **Site Builder**.
+- **Superfície:** loja única do CSO (`courier.caracore.com.br`), com Frotas e Transportes lado a lado, publicada por `docs/` — frente **Site Builder**.
 - **Cerca:** `docs/` e os ativos desta vitrine. Código das aplicações não mora aqui.
 
 ## 2. Separação de superfícies (vitrine × aplicação)

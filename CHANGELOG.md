@@ -2,6 +2,124 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-23 - Domínio `courier.caracore.com.br` e a vitrine das três frentes
+
+### O que mudou
+
+1. **Domínio.** `docs/CNAME` passou de `cso-transp.caracore.com.br` para
+   `courier.caracore.com.br` (23 B, sem quebra de linha final). A troca do domínio velho
+   saiu em **15 arquivos / 57 ocorrências** rastreadas, com censo antes e depois: os nomes
+   de asset (`cso-transporte-1.0.x-*`, `cso-transportes-produto-v2.png`) e o nome da
+   oficina (`caracore-cso-transportes`) não são domínio e ficaram intactos. Em superfície
+   ativa (`href`, `rel=canonical`, `og:url`, `<loc>`, `CNAME`, `robots.txt`) o domínio
+   velho não restou.
+2. **`docs/index.html` reescrito** (41.127 B) em torno do **CSO Courier** como destaque:
+   hero com QR Code da jornada (`docs/assets/img/courier-qr-jornada.svg`, novo, 18.721 B,
+   423 `<rect>`, decodifica para `https://cso.caracore.com.br/jornada/`), seções `#courier`
+   (o que faz, o que não faz, quando liberado), `#jornada` (três passos), `#roadmap`
+   (desktop 1.0.2) e `#frotas` (produto avulso, cartão secundário). JSON-LD com **5** nós
+   em `@graph`, um único `<h1>`, **15** ocorrências de `1.0.2` e **0** de `1.0.0`. Os
+   âncoras de entrada das páginas irmãs (`#dores`, `#jornada`, `#planos`, `#roadmap`)
+   foram preservados.
+3. **CTA principal** passou a ser `https://cso.caracore.com.br/jornada/` («Abrir no
+   celular») nas quatro páginas; a secundária é a mídia Windows 1.0.2. O botão «Começar
+   grátis» do menu virou «Abrir no celular» (o botão de corpo da `disponibilidade.html`
+   foi conferido para não cair junto).
+4. **Menu compartilhado** das três irmãs alinhado por regra de linha exata (5 regras, 1
+   ocorrência cada), com o `aria-current` próprio de cada página intacto.
+5. **`docs/tecnologia.html`** ganhou a seção `#courier` (manifesto, Service Worker,
+   endpoints, odômetro e o que a tecnologia não faz) e a seção do Transportes foi reescrita
+   para a 1.0.2; a tabela de stack deixou de se chamar «das duas aplicações».
+6. **`docs/disponibilidade.html`**: nova seção do CSO Courier antes da da Frotas; tabela de
+   hashes trocada pelas **5** assets medidas da 1.0.2 (saíram as linhas `.deb`, `.rpm`,
+   `.zip` e `SHA256SUMS.txt.sig`); o bloco de verificação deixou de prometer um comando de
+   assinatura que não existe nesta versão.
+7. **`docs/sitemap.xml`**: os **5** `<lastmod>` subidos para 2026-12-23.
+8. **Manual** (`docs/manual/*.md`) reescrito contra a 1.0.2: o caminho do pacote técnico
+   `.zip` saiu (não existe mais nesta versão), a conferência passou a duas mídias e à
+   seção 6, e os detalhes operacionais medidos na 1.0.0 (caminhos de pasta,
+   `primeiro-acesso.txt`, `recuperar-acesso.bat`, saúde em `:8080`) foram marcados como
+   **não re-conferidos** em vez de reaproveitados como se fossem da 1.0.2.
+9. **`README.md`** reescrito para as três frentes, com a tabela de assets da 1.0.2, os
+   fatos medidos do PWA no ar e a tabela de rotas do gateway reexecutada em 23/12/2026.
+10. **`AGENTS.md`**: nova seção de estado datada, a tabela de frentes ganhou o Courier e as
+    regras 2 e 3 foram reescritas — a regra do `.zip` («é pacote do projeto, não
+    instalador») **venceu**, porque a 1.0.2 publica `.exe`/`.msi` com runtime embutido e não
+    publica `.zip`.
+11. **Overflow horizontal corrigido.** A seção `#courier` de `docs/tecnologia.html` estourava
+    a largura da tela: um `<li class="flex">` dentro de `grid` herda `min-width: auto` e o
+    token `<code>` sem espaço de quebra (`cso-jornada-estatico-v6`, `/jornada/confirmar`)
+    forcejava o trilho a **667 px** numa tela de 390 px (**+326** de excesso). O remédio é
+    **três** regras em `docs/assets/css/cso-theme.css` — `li.flex { min-width: 0 }`,
+    `li.flex code { overflow-wrap: anywhere }` e `li.flex > span { min-width: 0 }` — mais o
+    texto dos **8** `<li>` da seção embrulhado em `<span>`, porque o item flex anônimo não se
+    endereça por CSS. **Cada regra sozinha não muda nada**; só o conjunto fecha.
+
+### O que foi medido na fonte (não de memória)
+
+- Release `v1.0.2` em `chmulato/caracore-transporte-releases`, publicada
+  `2026-12-23T12:41:30Z`, `draft: false`, `prerelease: false`, **5** assets: `.exe`
+  103.520.256 B, `.msi` 102.925.674 B, `SHA256SUMS.txt` 204 B (duas linhas),
+  `transporte-manifest.json` 1.353 B e `transporte-manifest-mandatory.json` 1.352 B.
+- Os dois envelopes são Ed25519, `key_id` `cso-transporte-release-2026-a`; o slot
+  `windows-setup` nomeia o `.msi`, e o canal achatado serve o `.exe` por escolha do
+  primeiro asset em ordem alfabética que case com `zip|exe|msi`.
+- Java embutido: runtime `jlink` 25.0.3, 15 módulos fechados, 57.208.258 B. Portão do
+  corte: 1.025 testes em 126 classes, sem falhas nem ignorados.
+- Canal `transporte` em `api.caracore.com.br`: **200** / 3.003 B / `version 1.0.2` /
+  `mandatory false`. Canal `cso`: **404** `no_release`.
+- PWA no ar: `/manifest.webmanifest` 200 / 510 B; `/js/sw-jornada.js` 200 / 2.277 B
+  (cache `cso-jornada-estatico-v6`, 9 estáticos); `/js/cso-jornada-pwa.js` 200 / 12.472 B.
+- **Portão de viewport** (Chromium headless, bancada local em `docs/`, página rolarada até o
+  fim antes de medir): as **4** páginas em **320 / 390 / 768 / 1280 px** fecham com
+  **excesso horizontal 0** nas **16** células, **0** ofensores fora de contêiner com
+  rolagem e **0** imagem quebrada. O par de referência é a `master` antes do lote
+  (`git archive HEAD`): ela já estava limpa em 390/768/1280 e **estourava +28 em 320 px**
+  só depois do remédio — medido, não presumido.
+- **QR do herói**: o `courier-qr-jornada.svg` que sai nesta vitrine foi rasterizado 1:1 dos
+  seus próprios `<rect>` (**422** módulos + 1 fundo, **423** no total, 360×360) e decodificado
+  por `jsQR` em `https://cso.caracore.com.br/jornada/` — bateu.
+
+### O que ficou sabido e não foi corrigido
+
+- **Alvos de toque abaixo de 44 px em 390 px**: as quatro páginas traziam **24 / 21 / 19 / 18**
+  antes do lote e passam a **24 / 23 / 20 / 20** — os novos são os links da lista «Os produtos»
+  do rodapé, da mesma classe dos links de rodapé e menu que já vinham abaixo do piso. O rodapé
+  copia o portal do PDV de propósito; mexer nele aqui desalinharia as lojas. Fica declarado.
+
+### O que ainda não está feito
+
+- **O domínio já virou; o conteúdo não.** Medido depois das 14:41Z de 23/12:
+  `https://courier.caracore.com.br/` responde **200**, o DNS resolve e a API do Pages
+  informa `cname: courier.caracore.com.br`, `https_enforced: true` e `status: built` no
+  commit **`e8bc779`** («Update CNAME»). O hostname antigo `cso-transp.caracore.com.br`
+  **deixou de existir no DNS** (`NXDOMAIN`). A frase «o domínio não responde / segue no ar
+  com 200», escrita neste mesmo arquivo antes da medição, está **vencida** e foi corrigida.
+- **A brecha que sobra:** o conteúdo publicado é o anterior a este lote — o `index.html`
+  servido é **31.570 B** / `b8a252a85c6c…` == blob do `HEAD`, com **8** ocorrências do
+  hostname morto e **0** do novo; `robots.txt` **1** velho, `sitemap.xml` **5** velhos e as
+  três irmãs **7** velhas cada. Publicar este lote fecha a brecha.
+- **A `master` local está 1 atrás.** O commit `e8bc779` já está no `origin/master` e troca o
+  mesmo `docs/CNAME` deste lote (conteúdo idêntico), então o `docs/CNAME` do trabalho é
+  duplicata do que já subiu — o commit futuro precisa nascer sobre `e8bc779`.
+- **Nenhum push neste lote.** A entrega foi o diff, a lista de arquivos e a conferência de
+  resíduo; publicação é passo separado e autorizado por pedido.
+- **Os 24 espelhos** em outros repositórios (`caracore-site`, `caracore-loja`,
+  `caracore-wiki`, `caracore-tools`, `caracore-retro`, `caracore-eco`, mais a menção vencida
+  no `AGENTS.md` de `caracore-cso-quarkus`) ficam para o segundo lote, com a lista na mão e
+  autorização arquivo a arquivo.
+
+### Promessas que saíram por não terem evidência
+
+- O comando `openssl dgst -verify` sobre `SHA256SUMS.txt.sig`: a 1.0.2 **não traz** o
+  `.sig`, e não há comando de verificação publicado para os envelopes. A página passou a
+  dizer isso em vez de ensinar um passo que não roda.
+- «Quatro instaladores prontos» e «pacote ZIP de bastidor» como artefato atual: ambos
+  venceram com a 1.0.2.
+- Os caminhos de pasta de dados, `primeiro-acesso.txt`, `recuperar-acesso.bat` e a saúde em
+  `:8080` foram medidos na 1.0.0 e **não** foram re-conferidos na 1.0.2; ficaram marcados
+  como tal no manual, em vez de reaproveitados.
+
 ## 2026-12-06 - Páginas publicadas alinhadas ao pacote 1.0.0 (`docs/`)
 
 ### O que fechou

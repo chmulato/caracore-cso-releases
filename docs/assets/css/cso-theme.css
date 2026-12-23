@@ -1,6 +1,6 @@
 /* CaraCore CSO — tema da loja sobre portal-style.css (mesma base do portal do PDV).
-   Aqui só vivem as cores da marca CSO e dois ajustes de enquadramento; todo o
-   layout, tipografia e componentes vêm de portal-style.css. */
+   Aqui vivem as cores da marca CSO, os ajustes de enquadramento e a quebra de
+   token longo; todo o layout, tipografia e componentes vêm de portal-style.css. */
 
 :root{
   --brand-a: #0b2545;
@@ -30,4 +30,13 @@
 .cta-link { color: #374151; }
 .cta-link:hover { color: var(--green); }
 .cta-btn { background: linear-gradient(135deg, var(--green) 0%, var(--green2) 100%); }
+
+/* Um <li class="flex"> dentro de grid nasce mais largo que a coluna quando o
+   texto traz um token <code> sem espaço de quebra: o item herda min-width:auto
+   e o trilho estoura a tela (medido em tecnologia.html#courier, 390 px: +326).
+   O <span> embrulha o texto porque o item flex anônimo não se endereça por CSS;
+   as duas regras juntas é que resolvem, cada uma sozinha não muda nada. */
+li.flex { min-width: 0; }
+li.flex code { overflow-wrap: anywhere; }
+li.flex > span { min-width: 0; }
 

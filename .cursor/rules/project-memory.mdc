@@ -1,17 +1,18 @@
 ---
-description: Loja CSO — Frotas Web disponível hoje e Transportes com Virtual Tracker (alvo 08/11/2028); clone D:\onedrive\dev\caracore-cso-releases
+description: Loja CSO — Courier no celular, Frotas Web disponível e Transportes desktop 1.0.2 (somente Windows); clone D:\onedrive\dev\caracore-cso-releases
 alwaysApply: true
 ---
 
 # Memória — caracore-cso-releases
 
-**URL da loja:** https://cso-transp.caracore.com.br/  
-**Clone canónico:** `D:\onedrive\dev\caracore-cso-releases`  
-**Aplicação Frotas:** https://cso.caracore.com.br/ (oficina `caracore-cso-quarkus`, em produção)  
-**Transportes Desktop:** oficina `caracore-cso-transportes` · GA **08/11/2028** · **sem informação de loja** na oficina · sem instalador público ainda.
+- **URL da loja:** https://courier.caracore.com.br/
+- **Clone canónico:** `D:\onedrive\dev\caracore-cso-releases`
+- **Aplicação Frotas:** https://cso.caracore.com.br/ (oficina `caracore-cso-quarkus`, em produção)
+- **CSO Courier:** https://cso.caracore.com.br/jornada/ — PWA do motorista, somente online, casca da mesma aplicação da Frotas
+- **Transportes Desktop:** oficina `caracore-cso-transportes` · release **`v1.0.2`** publicada em 23/12/2026, **somente Windows** (`.exe` e `.msi`, sem `.zip`, `.deb`, `.rpm` nem macOS) · GA **08/11/2028** · **sem informação de loja** na oficina.
 
 ## Papel
-Vitrine comercial de **duas frentes de um só produto**: a **Gestão de Frotas Web**, disponível hoje (abre no navegador, com planos e checkout), e **Transportes com Virtual Tracker**, em desenvolvimento com lançamento-alvo conjunto em **08/11/2028**, sujeito a validação/homologação. Serve também o status de disponibilidade e o canal de feedback. VT é capacidade de integração e localização, não terceiro produto.
+Vitrine comercial das **três frentes da linha CSO**: o **CSO Courier** no celular (jornada do motorista por QR, instalado pelo navegador, somente online), a **Gestão de Frotas Web**, disponível hoje (abre no navegador, com planos e checkout), e **Transportes com Virtual Tracker** — a retaguarda desktop publicada na 1.0.2 e a integração de localização em desenvolvimento com lançamento-alvo conjunto em **08/11/2028**, sujeito a validação/homologação. Serve também o status de disponibilidade e o canal de feedback. VT é capacidade de integração e localização, não terceiro produto.
 
 ## Estado da loja (27/10/2026)
 - Quatro páginas no **formato do portal do PDV**: `index.html`, `disponibilidade.html`, `tecnologia.html`, `canal-feedback.html`.

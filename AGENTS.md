@@ -2,14 +2,91 @@
 
 Clone local **canónico** (único): `D:\onedrive\dev\caracore-cso-releases`  
 Remoto: https://github.com/chmulato/caracore-cso-releases  
-Público: https://cso-transp.caracore.com.br/
+Público: https://courier.caracore.com.br/
 
-Esta pasta é a **loja única** das duas frentes do CaraCore CSO:
+Esta pasta é a **loja única** das três frentes do CaraCore CSO:
 
 | Frente | Oficina (não editar vitrine lá) | Status |
 |--------|--------------------------------|--------|
+| CSO Courier (Celular) | `D:\onedrive\dev\caracore-cso-quarkus` (mesma aplicação da Frotas) | PWA publicada em `https://cso.caracore.com.br/jornada/` · somente online · não tem canal de atualização próprio |
 | Gestão de Frotas (Web) | `D:\onedrive\dev\caracore-cso-quarkus` | Em produção em cso.caracore.com.br · canal `cso` = `404 no_release` (sem pacote desktop publicado) |
-| Gestão de Transportes (Desktop) | `D:\onedrive\dev\caracore-cso-transportes` | Release **`v1.0.0` publicada** em `chmulato/caracore-transporte-releases` · canal `transporte` = `200 1.0.0` · Virtual Tracker / alvo comercial **08/11/2028** |
+| Gestão de Transportes (Desktop) | `D:\onedrive\dev\caracore-cso-transportes` | Release **`v1.0.2` publicada** em `chmulato/caracore-transporte-releases` (23/12/2026, somente Windows) · canal `transporte` = `200` / `3.003 B` / `version 1.0.2` / `mandatory false` · Virtual Tracker / alvo comercial **08/11/2028** |
+
+Leituras de canal reexecutadas em **23/12/2026** por `curl` contra
+`https://api.caracore.com.br/releases/<canal>/latest.json`.
+
+## Estado (2026-12-23) — domínio `courier.caracore.com.br` e a vitrine das três frentes
+
+- **Domínio:** `docs/CNAME` passou de `cso-transp.caracore.com.br` para
+  `courier.caracore.com.br` (**23 B**, sem quebra de linha final), e a troca do domínio
+  velho saiu em **15 arquivos / 57 ocorrências** rastreadas. Pós-guarda: **0** ocorrências
+  em superfície ativa (`href`, `rel=canonical`, `og:url`, `<loc>`, `CNAME`, `robots.txt`);
+  o que resta é prosa datada deste adendo e do `CHANGELOG.md`, que nomeia a migração. Os
+  nomes de asset (`cso-transporte-1.0.x-*`, `cso-transportes-produto-v2.png`) e o nome da
+  oficina (`caracore-cso-transportes`) não são domínio e foram preservados.
+- **DNS e certificado — já resolvidos, medidos depois das 14:41Z de 23/12:** o domínio
+  **está no ar**. `https://courier.caracore.com.br/` responde **200**; `nslookup` resolve para
+  os IPs do Pages; a API do Pages devolve `cname: courier.caracore.com.br`,
+  `https_enforced: true`, `status: built` e o último build é o commit **`e8bc779`**
+  («Update CNAME», 32.316 ms). O hostname antigo `cso-transp.caracore.com.br` **não existe
+  mais no DNS** (`NXDOMAIN`, `curl` devolve «Could not resolve host») — a frase «segue no ar
+  com 200» que este adendo grafava antes da medição está **vencida**.
+- **O que ficou para trás:** o commit `e8bc779` já está no `origin/master` e troca o mesmo
+  `docs/CNAME` que este lote troca (conteúdo idêntico, sem quebra de linha final), então a
+  `master` local está **1 atrás** e o `docs/CNAME` do trabalho é duplicata do que já subiu.
+  O conteúdo publicado, porém, **é o anterior a este lote**: o corpo servido do `index.html`
+  é **31.570 B** / `b8a252a85c6c…` == blob do `HEAD`, com **8** ocorrências do hostname morto
+  e **0** do novo; `robots.txt` **1** velho, `sitemap.xml` **5** velhos e as três irmãs
+  **7** velhas cada. Publicar este lote é o que fecha a brecha.
+- **`docs/index.html` reescrito** (**41.127 B**): hero com QR Code da jornada
+  (`assets/img/courier-qr-jornada.svg`, **18.721 B**, 423 `<rect>`, decodifica para
+  `https://cso.caracore.com.br/jornada/`), seções `#courier`, `#jornada`, `#roadmap`
+  (desktop 1.0.2) e `#frotas` (produto avulso, cartão secundário), JSON-LD com **5** nós
+  (`@graph`), um único `<h1>`, **15** ocorrências de `1.0.2` e **0** de `1.0.0`. Os âncoras
+  de entrada das irmãs (`#dores`, `#jornada`, `#planos`, `#roadmap`) foram preservados.
+- **Menu compartilhado** das três irmãs (`canal-feedback.html`, `disponibilidade.html`,
+  `tecnologia.html`) alinhado por regra de linha exata, **5** regras × **1** ocorrência cada,
+  com a linha «Disponibilidade» intacta pelo `aria-current` próprio da página.
+- **CTA principal** = `https://cso.caracore.com.br/jornada/` («Abrir no celular»). A
+  secundária é a mídia Windows 1.0.2; **nenhum** link de `1.0.0`/`1.0.1` como versão atual.
+- **Overflow horizontal fechado por medida.** A seção `#courier` de `tecnologia.html` estourava
+  a tela: `<li class="flex">` em `grid` herda `min-width: auto` e o token `<code>` sem espaço
+  forcejava o trilho a **667 px** em viewport de 390 px (**+326** de excesso, **11** ofensores).
+  O remédio são **três** regras novas em `docs/assets/css/cso-theme.css`
+  (`li.flex{min-width:0}`, `li.flex code{overflow-wrap:anywhere}`, `li.flex > span{min-width:0}`)
+  mais o texto dos **8** `<li>` da seção em `<span>` — o item flex anônimo não se endereça por
+  CSS. **Cada regra sozinha não muda nada**; `min-width:0` isolado e `overflow-wrap` isolado
+  ficaram em +326. Depois: **excesso 0** nas **16** células de **4** páginas × **320/390/768/1280**,
+  **0** ofensores fora de contêiner com rolagem e **0** imagem quebrada (Chromium headless,
+  bancada local, página rolarada antes de medir).
+- **QR do herói provado**: `courier-qr-jornada.svg` (**18.721 B**, **423** `<rect>`: **422**
+  módulos + fundo) rasterizado 1:1 e decodificado por `jsQR` para
+  `https://cso.caracore.com.br/jornada/` — bate.
+- **Fatos da 1.0.2 medidos na fonte** (`gh api` da release `v1.0.2`, publicada
+  `2026-12-23T12:41:30Z`, `draft false`, `prerelease false`): **5** assets — `.exe`
+  **103.520.256 B**, `.msi` **102.925.674 B**, `SHA256SUMS.txt` **204 B** (duas linhas),
+  `transporte-manifest.json` **1.353 B** e `transporte-manifest-mandatory.json` **1.352 B**.
+  **Não há** `.sig`, `.zip`, `.deb`, `.rpm` nem macOS. Os envelopes são Ed25519,
+  `key_id` `cso-transporte-release-2026-a`, e o slot `windows-setup` nomeia o `.msi`;
+  o canal achatado serve o `.exe`. Java embutido: `jlink` **25.0.3**, 15 módulos,
+  **57.208.258 B**. Portão do corte: **1.025** testes em **126** classes, sem falhas.
+- **PWA do Courier medido no ar:** `/manifest.webmanifest` **200** / **510 B**
+  («CaraCore CSO — Jornada», curto «CSO Jornada», `start_url` `/jornada/`, standalone,
+  retrato); `/js/sw-jornada.js` **200** / **2.277 B** (cache `cso-jornada-estatico-v6`,
+  **9** estáticos); `/js/cso-jornada-pwa.js` **200** / **12.472 B** (`jsQR`,
+  `/jornada/checkin|checkout|confirmar|veiculo`, `odometroInicio`/`odometroFim`, delta em
+  `kmRodados`). `/jornada/` sem sessão responde **200** / **4.331 B** com a tela de login
+  e `noindex, follow`.
+- **`docs/sitemap.xml`:** os **5** `<loc>` no domínio novo e os **5** `<lastmod>` subidos
+  para **2026-12-23**.
+- **Manual** (`docs/manual/*.md`) reescrito contra a 1.0.2: o caminho do pacote técnico
+  `.zip` saiu (não existe mais nesta versão), a conferência passou a **duas** mídias e à
+  seção **6**, e os detalhes operacionais medidos na 1.0.0 (caminhos de pasta,
+  `primeiro-acesso.txt`, `recuperar-acesso.bat`, saúde em `:8080`) ficaram marcados como
+  **não re-conferidos** em vez de reaproveitados como se fossem da 1.0.2.
+- **Proteções:** nenhum binário, etiqueta, release, assinatura, workflow ou chave tocado;
+  `E:\CC_KEYS` nunca acessado; `caracore-cso-quarkus` e a aplicação em
+  `cso.caracore.com.br/jornada/` intocados; **nenhum push** nesta passada.
 
 ## Estado (2026-12-13) — arte de expedição do Transportes na vitrine
 
@@ -55,8 +132,8 @@ As oficinas continuam sem copy de loja.
 ## Regras
 
 1. Toda copy/HTML/CSS da vitrine CSO mora **aqui**. A oficina Transportes (`caracore-cso-transportes`) não leva URL, clone nem copy de loja.
-2. CTAs de uso → `https://cso.caracore.com.br/` (cadastro / login / checkout). Sem `/delivery/`. Download publicado só onde há release: hoje existe apenas o pacote do Transporte em `caracore-transporte-releases`; o canal `cso` não tem artefato.
-3. Promessa comercial amarrada ao artefato baixável: dizer o que o `.zip` publicado **é** (pacote do projeto) e o que ainda **não** é (instalador `.exe`/`.msi`).
+2. CTA principal da vitrine → `https://cso.caracore.com.br/jornada/` («Abrir no celular», o CSO Courier). CTAs de uso da conta → `https://cso.caracore.com.br/` e `https://cso.caracore.com.br/login` (cadastro / login / checkout). Sem `/delivery/`. Download publicado só onde há release: hoje existe o Transportes em `caracore-transporte-releases`, **somente Windows** a partir da 1.0.2; o canal `cso` não tem artefato.
+3. Promessa comercial amarrada ao artefato baixável: dizer o que a mídia publicada **é** e o que ainda **não** é. A regra antiga («o `.zip` publicado é pacote do projeto, não instalador») **venceu em 23/12/2026** — a 1.0.2 publica `.exe` e `.msi` com runtime `jlink` embutido e **não** publica `.zip`. Não reaproveitar a copy do `.zip` sem reler a release.
 4. Wiki de alinhamento: `D:\onedrive\dev\caracore-wiki` (`wiki.caracore.com.br/projeto-cso.html`).
 5. Publicação: GitHub Pages a partir de `docs/`.
 6. Norte do ecossistema: `caracore-site/AGENTS.md` + `caracore-site/docs/ECOSYSTEM_MEMORIA.md` (o antigo `D:\onedrive\dev\AGENTS.md` não existe mais).

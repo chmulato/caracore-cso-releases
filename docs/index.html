@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CaraCore CSO — Auditoria Operacional de Frota para 2027</title>
-    <meta name="description" content="O CSO não emite nota fiscal: entrega a prova operacional por trás dela. Placa única e histórico por veículo dão lastro à apuração de CBS/IBS. Grátis até 3 veículos.">
-    <meta name="keywords" content="auditoria operacional de frota, lastro CBS IBS, reforma tributária 2027, gestão de frota, custo por km, abastecimento, frota PME">
+    <title>CSO Courier — a jornada do motorista por QR no celular · Cara Core CSO</title>
+    <meta name="description" content="CSO Courier: início e fim de jornada do motorista por QR no celular, PWA instalável e somente online. Retaguarda desktop CSO Gestão de Transportes 1.0.2 (Windows). Gestão de frota avulsa no CSO Frotas, de 3 a 50 veículos.">
+    <meta name="keywords" content="CSO Courier, jornada do motorista por QR, PWA instalável, check-in e check-out, CSO Gestão de Transportes 1.0.2, gestão de frota, custo por km, abastecimento, frota PME">
     <meta name="author" content="Cara Core Informática">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://cso-transp.caracore.com.br/">
-    <meta property="og:title" content="CaraCore CSO — Auditoria Operacional de Frota para 2027">
-    <meta property="og:description" content="Placa única e histórico por veículo dão lastro à apuração de CBS/IBS. O CSO não emite nota fiscal. Grátis até 3 veículos.">
+    <link rel="canonical" href="https://courier.caracore.com.br/">
+    <meta property="og:title" content="CSO Courier — a jornada do motorista por QR no celular">
+    <meta property="og:description" content="PWA instalável, somente online: o motorista lê o QR do veículo e abre e fecha a jornada no celular. Retaguarda desktop CSO Gestão de Transportes 1.0.2 para Windows.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://cso-transp.caracore.com.br/">
+    <meta property="og:url" content="https://courier.caracore.com.br/">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:image" content="https://cso-transp.caracore.com.br/assets/img/cso_og_1200x630.png">
+    <meta property="og:image" content="https://courier.caracore.com.br/assets/img/cso_og_1200x630.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="CaraCore CSO">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="CaraCore CSO — Auditoria Operacional de Frota para 2027">
-    <meta name="twitter:description" content="Placa única e histórico por veículo dão lastro à apuração de CBS/IBS. O CSO não emite nota fiscal.">
-    <meta name="twitter:image" content="https://cso-transp.caracore.com.br/assets/img/cso_og_1200x630.png">
+    <meta name="twitter:title" content="CSO Courier — a jornada do motorista por QR no celular">
+    <meta name="twitter:description" content="PWA instalável, somente online: o motorista lê o QR do veículo e abre e fecha a jornada no celular.">
+    <meta name="twitter:image" content="https://courier.caracore.com.br/assets/img/cso_og_1200x630.png">
     <meta name="theme-color" content="#0b2545">
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="assets/css/fonts.css">
@@ -32,65 +32,104 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "CaraCore CSO — Auditoria Operacional de Frota",
-      "url": "https://cso-transp.caracore.com.br/",
-      "description": "Camada de auditoria operacional de frota no navegador: placa única por veículo e histórico de km, abastecimento, manutenção, pneus, documentos e custo por km. Não emite nota fiscal e não substitui ERP nem contabilidade.",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Navegador web",
-      "browserRequirements": "Requer conexão com a internet; não há fila offline.",
-      "inLanguage": "pt-BR",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Cara Core Informática",
-        "url": "https://caracore.com.br/"
-      },
-      "offers": [
+      "@graph": [
         {
-          "@type": "Offer",
-          "name": "Grátis — até 3 veículos",
-          "price": "0",
-          "priceCurrency": "BRL",
-          "url": "https://cso.caracore.com.br/cadastro"
+          "@type": "Organization",
+          "@id": "https://caracore.com.br/#organizacao",
+          "name": "Cara Core Informática",
+          "url": "https://caracore.com.br/"
         },
         {
-          "@type": "Offer",
-          "name": "Até 5 veículos",
-          "price": "5.00",
-          "priceCurrency": "BRL",
-          "url": "https://cso-transp.caracore.com.br/#planos",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "5.00",
-            "priceCurrency": "BRL",
-            "billingDuration": "P1M"
-          }
+          "@type": "WebSite",
+          "@id": "https://courier.caracore.com.br/#site",
+          "name": "CaraCore CSO",
+          "url": "https://courier.caracore.com.br/",
+          "inLanguage": "pt-BR",
+          "publisher": { "@id": "https://caracore.com.br/#organizacao" }
         },
         {
-          "@type": "Offer",
-          "name": "Até 10 veículos",
-          "price": "10.00",
-          "priceCurrency": "BRL",
-          "url": "https://cso-transp.caracore.com.br/#planos",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "10.00",
-            "priceCurrency": "BRL",
-            "billingDuration": "P1M"
-          }
+          "@type": "WebApplication",
+          "name": "CaraCore CSO Courier",
+          "url": "https://cso.caracore.com.br/jornada/",
+          "description": "Início e fim de jornada do motorista por QR, somente online. O motorista entra com a conta da empresa, lê o QR do veículo e registra check-in e check-out com o hodômetro do veículo pré-carregado. Requer plano Corporativo e perfil ENTREGADOR. Não é rastreador GPS e não guarda dado de negócio no aparelho.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Android, iOS e qualquer sistema com navegador (PWA instalável)",
+          "browserRequirements": "Requer conexão com a internet; o cache do aparelho guarda apenas arquivos estáticos.",
+          "inLanguage": "pt-BR",
+          "isPartOf": { "@id": "https://courier.caracore.com.br/#site" },
+          "publisher": { "@id": "https://caracore.com.br/#organizacao" }
         },
         {
-          "@type": "Offer",
-          "name": "Corporativo — até 50 veículos",
-          "price": "49.00",
-          "priceCurrency": "BRL",
-          "url": "https://cso-transp.caracore.com.br/#planos",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "49.00",
-            "priceCurrency": "BRL",
-            "billingDuration": "P1M"
-          }
+          "@type": "SoftwareApplication",
+          "name": "CaraCore CSO Gestão de Transportes",
+          "applicationVersion": "1.0.2",
+          "url": "https://courier.caracore.com.br/disponibilidade.html",
+          "description": "Retaguarda desktop da operação de transporte, instalada no computador da empresa. Runtime Java 25.0.3 embutido por jlink, com módulos fechados. Não emite nota fiscal e não faz apuração fiscal.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Windows",
+          "inLanguage": "pt-BR",
+          "isPartOf": { "@id": "https://courier.caracore.com.br/#site" },
+          "publisher": { "@id": "https://caracore.com.br/#organizacao" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "CaraCore CSO — Gestão de Frotas",
+          "url": "https://cso.caracore.com.br/",
+          "description": "Camada de auditoria operacional de frota no navegador: placa única por veículo e histórico de km, abastecimento, manutenção, pneus, documentos e custo por km. Não emite nota fiscal e não substitui ERP nem contabilidade.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Navegador web",
+          "browserRequirements": "Requer conexão com a internet; não há fila offline.",
+          "inLanguage": "pt-BR",
+          "isPartOf": { "@id": "https://courier.caracore.com.br/#site" },
+          "publisher": { "@id": "https://caracore.com.br/#organizacao" },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Grátis — até 3 veículos",
+              "price": "0",
+              "priceCurrency": "BRL",
+              "url": "https://cso.caracore.com.br/cadastro"
+            },
+            {
+              "@type": "Offer",
+              "name": "Até 5 veículos",
+              "price": "5.00",
+              "priceCurrency": "BRL",
+              "url": "https://courier.caracore.com.br/#planos",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "5.00",
+                "priceCurrency": "BRL",
+                "billingDuration": "P1M"
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Até 10 veículos",
+              "price": "10.00",
+              "priceCurrency": "BRL",
+              "url": "https://courier.caracore.com.br/#planos",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "10.00",
+                "priceCurrency": "BRL",
+                "billingDuration": "P1M"
+              }
+            },
+            {
+              "@type": "Offer",
+              "name": "Corporativo — até 50 veículos",
+              "price": "49.00",
+              "priceCurrency": "BRL",
+              "url": "https://courier.caracore.com.br/#planos",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "49.00",
+                "priceCurrency": "BRL",
+                "billingDuration": "P1M"
+              }
+            }
+          ]
         }
       ]
     }
@@ -103,7 +142,7 @@
         <span> · </span>
         <a href="https://www.caracore.com.br/portfolio.html#caracore-cso" class="hover:text-blue-700" rel="noopener">Portfólio</a>
         <span> · </span>
-        <span class="text-gray-900">CaraCore CSO</span>
+        <span class="text-gray-900">CSO Courier</span>
     </nav>
 
     <header class="portal-header bg-white shadow-sm sticky top-0 z-50">
@@ -113,18 +152,18 @@
                     <img src="assets/brand/caracore-logo.svg" alt="" width="48" height="48" class="w-12 h-12 rounded-lg" aria-hidden="true">
                     <div>
                         <p class="text-xl font-bold text-gray-900">CaraCore CSO</p>
-                        <p class="text-xs text-gray-600">Frota e transporte</p>
+                        <p class="text-xs text-gray-600">Courier · Transportes · Frotas</p>
                     </div>
                 </a>
-                <div id="mobile-menu" class="hidden lg:flex absolute lg:static top-full left-0 w-full lg:w-auto bg-white p-4 lg:p-0 flex-col lg:flex-row gap-3 lg:gap-5 lg:items-center">
-                    <a href="#dores" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">O que resolvemos</a>
+                <div id="mobile-menu" class="hidden lg:flex absolute lg:static top-full left-0 w-full lg:w-auto bg-white p-4 lg:p-0 flex-col lg:flex-row gap-3 lg:gap-4 lg:items-center">
+                    <a href="#courier" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">CSO Courier</a>
                     <a href="#jornada" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">Como funciona</a>
-                    <a href="#planos" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">Planos</a>
-                    <a href="#roadmap" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">Transportes 1.0.0</a>
+                    <a href="#roadmap" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">Desktop 1.0.2</a>
+                    <a href="#frotas" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">Gestão de Frotas</a>
                     <a href="disponibilidade.html" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">Disponibilidade</a>
                     <a href="https://cso.caracore.com.br/login" rel="noopener" class="cta-link text-sm font-medium transition">Entrar</a>
-                    <a href="https://cso.caracore.com.br/cadastro" rel="noopener" class="cta-btn text-white px-6 py-2 rounded-lg font-semibold hover:shadow-lg transition text-center">
-                        Começar grátis
+                    <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="cta-btn text-white px-5 py-2 rounded-lg font-semibold hover:shadow-lg transition text-center">
+                        Abrir no celular
                     </a>
                 </div>
                 <button id="mobile-menu-button" class="lg:hidden text-gray-700" aria-label="Abrir menu" aria-expanded="false"><i class="fas fa-bars text-2xl"></i></button>
@@ -132,78 +171,98 @@
         </nav>
     </header>
     <main>
-    <section class="portal-hero cso-hero cso-bg text-white py-20 md:py-24">
+    <section class="portal-hero cso-hero cso-bg text-white py-16 md:py-24">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mx-auto text-center">
-                <p class="text-sm uppercase tracking-wide text-blue-100 mb-4">Auditoria operacional de frota · no navegador · sem instalar nada</p>
-                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                    Auditoria Operacional de Frota e Lastro para a Reforma Tributária de 2027.
-                </h1>
-                <p class="text-xl md:text-2xl text-blue-50 mb-10">
-                    O CaraCore CSO não emite notas fiscais: ele entrega a prova operacional por trás delas. Com placa única e histórico rastreável de hodômetro, abastecimento e manutenção, você comprova o uso real dos insumos na frota e dá lastro à apuração de CBS/IBS feita pela sua contabilidade — sem trocar seu emissor fiscal nem seu ERP.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href="https://cso.caracore.com.br/cadastro" rel="noopener" class="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition shadow-lg">
-                        Blindar minha frota para 2027
-                    </a>
-                    <a href="https://cso.caracore.com.br/#auditoria-2027" rel="noopener" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition">
-                        Ver trilha de auditoria e requisitos
-                    </a>
+            <div class="grid md:grid-cols-5 gap-10 items-center">
+                <div class="md:col-span-3 text-center md:text-left">
+                    <p class="text-sm uppercase tracking-wide text-blue-100 mb-4">CSO Courier · PWA instalável · somente online</p>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                        A jornada do motorista por QR, direto no celular.
+                    </h1>
+                    <p class="text-lg md:text-xl text-blue-50 mb-8">
+                        O CSO Courier é o aplicativo que o motorista instala no próprio aparelho: lê o QR do veículo, abre a jornada com o check-in e fecha com o check-out, com o hodômetro já carregado. Só funciona com internet — não há fila offline e nenhum dado de negócio fica gravado no celular.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 sm:justify-start justify-center">
+                        <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition shadow-lg">
+                            <i class="fas fa-mobile-screen-button mr-3" aria-hidden="true"></i>Abrir CSO Courier no celular
+                        </a>
+                        <a href="disponibilidade.html" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition">
+                            Baixar o desktop 1.0.2
+                        </a>
+                    </div>
+                    <p class="mt-6 text-sm text-blue-100">
+                        Requer conta da empresa com plano Corporativo e perfil ENTREGADOR. Não é rastreador GPS e não emite nota fiscal.
+                    </p>
                 </div>
-                <p class="mt-6 text-sm text-blue-100">
-                    Grátis até 3 veículos, sem cartão no cadastro. Exige conexão com a internet; não é rastreador GPS e não emite nota fiscal. <a href="#planos" class="underline hover:text-white">Ver planos e limites</a> · <a href="https://cso.caracore.com.br/login" rel="noopener" class="underline hover:text-white">Já tenho conta</a>.
-                </p>
+                <div class="md:col-span-2">
+                    <figure class="bg-white rounded-2xl p-5 shadow-lg max-w-xs mx-auto md:ml-auto md:mr-0">
+                        <img src="assets/img/courier-qr-jornada.svg" width="240" height="240" loading="eager"
+                             alt="QR Code que abre a jornada do motorista em https://cso.caracore.com.br/jornada/"
+                             class="w-full h-auto block">
+                        <figcaption class="mt-3 text-center text-sm text-gray-700">
+                            Aponte a câmera do celular.<br>
+                            <span class="block text-xs text-gray-500 break-words">cso.caracore.com.br/jornada/</span>
+                        </figcaption>
+                    </figure>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="dores" class="py-16 md:py-20 bg-white">
+    <section id="courier" class="py-16 md:py-20 bg-white">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">O que resolvemos</h2>
-                <p class="text-lg text-gray-600">Quatro dores da frota pequena. Uma frase cada.</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">O que o CSO Courier faz</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Quatro coisas medidas no aplicativo publicado. Nenhuma delas depende de internet discada nem de GPS.</p>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                 <article class="rounded-2xl border border-gray-100 p-6 bg-gray-50">
-                    <i class="fas fa-table-list cso-accent text-2xl mb-4" aria-hidden="true"></i>
-                    <h3 class="font-bold text-gray-900 mb-2">Planilha desatualizada</h3>
-                    <p class="text-sm text-gray-600 mb-3">A frota muda e a planilha fica para trás. O cadastro do veículo passa a ser a fonte única.</p>
-                    <a href="#jornada" class="text-sm font-semibold text-blue-700 hover:text-blue-800">Como funciona</a>
+                    <i class="fas fa-qrcode cso-accent text-2xl mb-4" aria-hidden="true"></i>
+                    <h3 class="font-bold text-gray-900 mb-2">Check-in e check-out por QR</h3>
+                    <p class="text-sm text-gray-600">O motorista lê o QR do veículo e a jornada abre. Sem QR à mão, a lista de veículos do tenant e a placa servem de alternativa.</p>
                 </article>
                 <article class="rounded-2xl border border-gray-100 p-6 bg-gray-50">
-                    <i class="fas fa-gas-pump cso-accent text-2xl mb-4" aria-hidden="true"></i>
-                    <h3 class="font-bold text-gray-900 mb-2">Abastecimento sem histórico</h3>
-                    <p class="text-sm text-gray-600 mb-3">Sem o registro por veículo, o km/L vira chute. Com litros e km, o consumo aparece — e fica a prova de onde o insumo foi aplicado.</p>
-                    <a href="tecnologia.html#frotas" class="text-sm font-semibold text-blue-700 hover:text-blue-800">O que a Frotas faz</a>
+                    <i class="fas fa-gauge cso-accent text-2xl mb-4" aria-hidden="true"></i>
+                    <h3 class="font-bold text-gray-900 mb-2">Hodômetro sem digitação</h3>
+                    <p class="text-sm text-gray-600">O check-in pré-carrega o km cadastral do veículo. O delta aparece na confirmação, no fim da jornada, na coluna KM do histórico e no CSV.</p>
                 </article>
                 <article class="rounded-2xl border border-gray-100 p-6 bg-gray-50">
-                    <i class="fas fa-screwdriver-wrench cso-accent text-2xl mb-4" aria-hidden="true"></i>
-                    <h3 class="font-bold text-gray-900 mb-2">Manutenção esquecida</h3>
-                    <p class="text-sm text-gray-600 mb-3">Manutenção, pneus, documentos, exame toxicológico e infrações no mesmo cadastro do veículo.</p>
-                    <a href="tecnologia.html#frotas" class="text-sm font-semibold text-blue-700 hover:text-blue-800">Ver recursos</a>
+                    <i class="fas fa-chart-line cso-accent text-2xl mb-4" aria-hidden="true"></i>
+                    <h3 class="font-bold text-gray-900 mb-2">Painel do gestor</h3>
+                    <p class="text-sm text-gray-600">Quem administra vê jornadas abertas, veículos disponíveis e em manutenção, com aviso de CNH vencida e de ordem de serviço em aberto.</p>
                 </article>
                 <article class="rounded-2xl border-2 border-blue-200 p-6 bg-blue-50">
-                    <i class="fas fa-chart-line cso-accent text-2xl mb-4" aria-hidden="true"></i>
-                    <h3 class="font-bold text-gray-900 mb-2">Custo por km desconhecido</h3>
-                    <p class="text-sm text-gray-600 mb-3">Combustível somado à manutenção e dividido pelos km rodados no mês. Sem conta no caderno.</p>
-                    <a href="#economia" class="text-sm font-semibold text-blue-700 hover:text-blue-800">Ver a diferença</a>
+                    <i class="fas fa-file-signature cso-accent text-2xl mb-4" aria-hidden="true"></i>
+                    <h3 class="font-bold text-gray-900 mb-2">Ciência e vínculo do motorista</h3>
+                    <p class="text-sm text-gray-600">O motorista aceita o termo de ciência antes de ver os veículos, e o acesso à jornada pode ser revogado a qualquer momento pelo administrador.</p>
                 </article>
+            </div>
+            <div class="max-w-3xl mx-auto mt-10 bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                <h3 class="font-bold text-gray-900 mb-4">O que o CSO Courier não faz</h3>
+                <ul class="space-y-3 text-sm text-gray-700">
+                    <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Não guarda dado de negócio no aparelho: o service worker cacheia só arquivos estáticos, e toda consulta e registro sai pela rede.</li>
+                    <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Não é rastreador GPS: não há posição, trilha nem telemetria do motor.</li>
+                    <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Não funciona sem internet: sem conexão, nenhuma ação é dada como concluída.</li>
+                    <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Jornada esquecida é encerrada por rotina automática após 12 horas, com trilha de auditoria própria.</li>
+                </ul>
+                <p class="text-sm text-gray-500 mt-4"><strong class="text-gray-700">Quando liberado:</strong> a baixa de entregas por QR — encomenda ligada à empresa e ao courier responsável — ainda não está liberada e não tem data confirmada. Quando sair, o app de rua conversará com o CSO Gestão de Transportes pelo gateway <span class="font-mono text-xs">api.caracore.com.br</span>, que apenas roteia e não salva dado.</p>
             </div>
         </div>
     </section>
+
     <section id="jornada" class="py-16 md:py-20 bg-gray-50">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Como funciona na rotina</h2>
-                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Três passos para sair da planilha. Tudo no navegador, sem instalar programa.</p>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Como funciona no celular</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Três passos, do link à jornada fechada.</p>
             </div>
             <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
                 <article class="cso-step step-box">
                     <div class="flex items-start">
                         <span class="step-number" aria-hidden="true">1</span>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Cadastre veículos e equipe</h3>
-                            <p class="text-sm text-gray-600">Cada veículo entra uma vez, com placa e identificação. Quem opera recebe um perfil e vê só o que precisa.</p>
+                            <h3 class="font-bold text-gray-900 mb-2">Instale o aplicativo</h3>
+                            <p class="text-sm text-gray-600">Abra o link no celular do motorista e use a opção de instalar do navegador. O aplicativo se chama <strong>CSO Jornada</strong> e ocupa a tela inteira, como qualquer app.</p>
                         </div>
                     </div>
                 </article>
@@ -211,8 +270,8 @@
                     <div class="flex items-start">
                         <span class="step-number" aria-hidden="true">2</span>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Registre a rotina</h3>
-                            <p class="text-sm text-gray-600">Abastecimento, manutenção, pneus, documentos, exame toxicológico e infrações ficam ligados ao veículo.</p>
+                            <h3 class="font-bold text-gray-900 mb-2">Entre com a conta da empresa</h3>
+                            <p class="text-sm text-gray-600">O acesso exige perfil ENTREGADOR numa empresa com plano Corporativo. O motorista aceita o termo de ciência e só então os veículos da empresa aparecem.</p>
                         </div>
                     </div>
                 </article>
@@ -220,22 +279,103 @@
                     <div class="flex items-start">
                         <span class="step-number" aria-hidden="true">3</span>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Leia os números</h3>
-                            <p class="text-sm text-gray-600">O painel mostra km/L e custo por km: combustível mais manutenção, dividido pelos km rodados no mês.</p>
+                            <h3 class="font-bold text-gray-900 mb-2">Abra e feche a jornada</h3>
+                            <p class="text-sm text-gray-600">Leia o QR do veículo — ou escolha pela lista e pela placa —, faça o check-in com o hodômetro carregado e feche com o check-out. O gestor acompanha a jornada aberta no painel.</p>
                         </div>
                     </div>
                 </article>
             </div>
             <p class="text-center text-sm text-gray-500 mt-8 max-w-2xl mx-auto">
-                O CSO não emite nota fiscal nem substitui a contabilidade: ele organiza a operação e entrega a prova por trás da nota.
+                Tudo no mesmo endereço do CSO Gestão de Frotas, com a mesma conta: <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="underline text-blue-700 hover:text-blue-800">cso.caracore.com.br/jornada/</a>.
             </p>
+        </div>
+    </section>
+
+    <section id="roadmap" class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-start">
+                <div>
+                    <span class="inline-block bg-blue-50 text-blue-800 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4">Publicado em 23/12/2026 · 1.0.2</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">A retaguarda desktop: CSO Gestão de Transportes 1.0.2</h2>
+                    <p class="text-gray-600 mb-4">É o programa que roda no computador da empresa e dá a base da operação de transporte. A versão <strong>1.0.2</strong> está no canal canônico <span class="font-mono text-xs">transporte</span> em <span class="font-mono text-xs">api.caracore.com.br</span>, com <strong>instaladores somente para Windows</strong> e arquivos de conferência para validar o download.</p>
+                    <p class="text-gray-600 mb-4">O Java vem embutido no pacote (runtime jlink 25.0.3, com módulos fechados): não é preciso instalar Java na máquina. O pacote não emite nota fiscal e não faz apuração fiscal, e pede a pasta de dados no primeiro arranque.</p>
+                    <p class="text-gray-900 font-semibold mb-6">A 1.0.1 é a última versão com instalador para Linux. Contratar Frotas não inclui Transportes nem Virtual Tracker.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="disponibilidade.html" class="inline-flex items-center cso-bg text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition">Baixar o CSO Gestão de Transportes 1.0.2</a>
+                        <a href="disponibilidade.html" class="inline-flex items-center border-2 border-blue-700 text-blue-800 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">Conferir os hashes</a>
+                        <a href="tecnologia.html#virtual-tracker" class="inline-flex items-center border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Virtual Tracker (alvo 08/11/2028)</a>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <figure class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+                        <img src="assets/img/cso-transportes-produto-v2.png" alt="CaraCore CSO Transportes - Caixas etiquetadas, prancheta de entregas, balança e fita adesiva na bancada de expedição" width="1024" height="768" loading="lazy" class="w-full h-auto block">
+                    </figure>
+                    <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                    <h3 class="font-bold text-gray-900 mb-4">O que fica claro hoje</h3>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>O canal resolve a 1.0.2 e serve o instalador Windows; a baixa de entregas por QR segue «quando liberado».</li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Não há promessa de rastreamento contínuo garantido, antifurto ou telemetria do motor.</li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Preço, pacotes e condições comerciais do Transportes ainda não estão definidos.</li>
+                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>A conversa não é reserva nem contratação antecipada.</li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-4">Prefere e-mail ou Telegram? <a href="canal-feedback.html" class="underline text-blue-700 hover:text-blue-800">Use o canal da loja</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="frotas" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-gray-200 p-6 shadow-sm mb-12">
+                <div class="flex items-start">
+                    <i class="fas fa-van-shuttle cso-accent text-2xl mr-4 mt-1" aria-hidden="true"></i>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">Só quer gestão de frota? O CSO Gestão de Frotas é um produto à parte.</h2>
+                        <p class="text-sm text-gray-600 mb-4">Auditoria operacional no navegador, com placa única por veículo e histórico de km, abastecimento, manutenção, pneus, documentos, exame toxicológico e infrações — e o custo por km no lugar da conta do caderno. De 3 a 50 veículos. Não emite nota fiscal: entrega a prova operacional por trás dela, com lastro para a apuração de CBS/IBS em 2027.</p>
+                        <a href="https://cso.caracore.com.br/" rel="noopener" class="inline-flex items-center justify-center border-2 border-blue-700 text-blue-800 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">Conhecer o CSO Gestão de Frotas</a>
+                    </div>
+                </div>
+            </div>
+            <div id="dores">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">O que o CSO Gestão de Frotas resolve</h3>
+                    <p class="text-lg text-gray-600">Quatro dores da frota pequena. Uma frase cada.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                    <article class="rounded-2xl border border-gray-100 p-6 bg-white">
+                        <i class="fas fa-table-list cso-accent text-2xl mb-4" aria-hidden="true"></i>
+                        <h4 class="font-bold text-gray-900 mb-2">Planilha desatualizada</h4>
+                        <p class="text-sm text-gray-600 mb-3">A frota muda e a planilha fica para trás. O cadastro do veículo passa a ser a fonte única.</p>
+                        <a href="https://cso.caracore.com.br/" rel="noopener" class="text-sm font-semibold text-blue-700 hover:text-blue-800">Conhecer o produto</a>
+                    </article>
+                    <article class="rounded-2xl border border-gray-100 p-6 bg-white">
+                        <i class="fas fa-gas-pump cso-accent text-2xl mb-4" aria-hidden="true"></i>
+                        <h4 class="font-bold text-gray-900 mb-2">Abastecimento sem histórico</h4>
+                        <p class="text-sm text-gray-600 mb-3">Sem o registro por veículo, o km/L vira chute. Com litros e km, o consumo aparece — e fica a prova de onde o insumo foi aplicado.</p>
+                        <a href="tecnologia.html#frotas" class="text-sm font-semibold text-blue-700 hover:text-blue-800">O que a Frotas faz</a>
+                    </article>
+                    <article class="rounded-2xl border border-gray-100 p-6 bg-white">
+                        <i class="fas fa-screwdriver-wrench cso-accent text-2xl mb-4" aria-hidden="true"></i>
+                        <h4 class="font-bold text-gray-900 mb-2">Manutenção esquecida</h4>
+                        <p class="text-sm text-gray-600 mb-3">Manutenção, pneus, documentos, exame toxicológico e infrações no mesmo cadastro do veículo.</p>
+                        <a href="tecnologia.html#frotas" class="text-sm font-semibold text-blue-700 hover:text-blue-800">Ver recursos</a>
+                    </article>
+                    <article class="rounded-2xl border-2 border-blue-200 p-6 bg-blue-50">
+                        <i class="fas fa-chart-line cso-accent text-2xl mb-4" aria-hidden="true"></i>
+                        <h4 class="font-bold text-gray-900 mb-2">Custo por km desconhecido</h4>
+                        <p class="text-sm text-gray-600 mb-3">Combustível somado à manutenção e dividido pelos km rodados no mês. Sem conta no caderno.</p>
+                        <a href="#economia" class="text-sm font-semibold text-blue-700 hover:text-blue-800">Ver a diferença</a>
+                    </article>
+                </div>
+            </div>
         </div>
     </section>
 
     <section id="economia" class="py-16 md:py-20 bg-white">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Planilha e mensagens × CSO</h2>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Planilha e mensagens × CSO Gestão de Frotas</h2>
                 <p class="text-lg text-gray-600 max-w-2xl mx-auto">A mesma rotina, com o registro no lugar certo. Sem valor de economia inventado.</p>
             </div>
             <div class="max-w-4xl mx-auto overflow-x-auto bg-white rounded-2xl border border-gray-200 shadow-sm">
@@ -276,43 +416,10 @@
             </p>
         </div>
     </section>
-    <section id="roadmap" class="py-16 md:py-20 bg-gray-50">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-start">
-                <div>
-                    <span class="inline-block bg-blue-50 text-blue-800 text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4">Pacote publicado · 1.0.0</span>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Transportes, e o Virtual Tracker depois dele</h2>
-                    <p class="text-gray-600 mb-4">Duas aplicações CSO, não um terceiro produto: o programa de Transportes, que roda no computador da empresa, e — dentro dele — a capacidade de localização pelo celular do motorista.</p>
-                    <p class="text-gray-600 mb-4">A versão <strong>1.0.0</strong> do Transportes está publicada em 06/12/2026 na página oficial de releases, com <strong>instaladores prontos para Windows e Linux</strong> e arquivos de conferência para validar o download. O Virtual Tracker segue em desenvolvimento, com alvo conjunto <strong>08/11/2028</strong>, sujeito à prova móvel, à capacidade e à homologação. A data não libera entrega automática.</p>
-                    <p class="text-gray-900 font-semibold mb-6">Contratar Frotas hoje não inclui Transportes nem Virtual Tracker.</p>
-                    <div class="flex flex-wrap gap-3">
-                        <a href="disponibilidade.html" class="inline-flex items-center cso-bg text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg transition">Baixar o Transportes 1.0.0</a>
-                        <a href="tecnologia.html#virtual-tracker" class="inline-flex items-center border-2 border-blue-700 text-blue-800 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition">Ler os detalhes</a>
-                        <a href="https://wa.me/5541999097797?text=Tenho%20interesse%20no%20CSO%20Transportes%20com%20Virtual%20Tracker.%20Quero%20explicar%20como%20funciona%20minha%20empresa." rel="noopener" class="inline-flex items-center border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Conversar sobre minha operação</a>
-                    </div>
-                </div>
-                <div class="space-y-6">
-                    <figure class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                        <img src="assets/img/cso-transportes-produto-v2.png" alt="CaraCore CSO Transportes - Caixas etiquetadas, prancheta de entregas, balança e fita adesiva na bancada de expedição" width="1024" height="768" loading="lazy" class="w-full h-auto block">
-                    </figure>
-                    <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
-                    <h3 class="font-bold text-gray-900 mb-4">O que fica claro hoje</h3>
-                    <ul class="space-y-3 text-sm text-gray-700">
-                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Localização exige conexão dos dois lados, sem fila offline no celular.</li>
-                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Não há promessa de rastreamento contínuo garantido, antifurto ou telemetria do motor.</li>
-                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>Preço, pacotes e condições comerciais ainda não estão definidos.</li>
-                        <li class="flex items-start"><i class="fas fa-circle-info cso-accent mr-3 mt-1" aria-hidden="true"></i>A conversa não é reserva nem contratação antecipada.</li>
-                    </ul>
-                    <p class="text-sm text-gray-500 mt-4">Prefere e-mail ou Telegram? <a href="canal-feedback.html" class="underline text-blue-700 hover:text-blue-800">Use o canal da loja</a>.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <section id="planos" class="py-16 md:py-20 bg-white">
+    <section id="planos" class="py-16 md:py-20 bg-gray-50">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Planos da auditoria operacional</h2>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Planos do CSO Gestão de Frotas</h2>
                 <p class="text-lg text-gray-600 max-w-2xl mx-auto">Os mesmos recursos em todos os planos. O que muda é o limite de veículos.</p>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
@@ -338,29 +445,29 @@
                     <span class="absolute -top-3 left-6 bg-blue-700 text-white text-xs font-bold px-3 py-1 rounded-full">Corporativo</span>
                     <h3 class="text-xl font-bold text-gray-900 mb-1 mt-2">Até 50 veículos</h3>
                     <p class="text-3xl font-bold text-gray-900 mb-1">R$ 49,00<span class="text-base font-medium text-gray-500">/mês</span></p>
-                    <p class="text-sm text-gray-600 mb-6">Para a operação com equipe maior e mais de uma frente.</p>
+                    <p class="text-sm text-gray-600 mb-6">Para a operação com equipe maior e mais de uma frente. É o plano que libera o CSO Courier no celular.</p>
                     <a href="https://cso.caracore.com.br/pagamento/checkout?plano=CORPORATE" rel="noopener" class="mt-auto inline-flex items-center justify-center cso-bg text-white px-5 py-3 rounded-lg font-semibold hover:shadow-lg transition">Assinar este plano</a>
                 </div>
             </div>
             <p class="text-center text-sm text-gray-500 mt-8 max-w-3xl mx-auto">
                 Recursos iguais em todos os planos: muda só o limite de veículos. No Brasil o pagamento é por Pix; fora do Brasil, transferência internacional. O plano é liberado pela Cara Core depois da conferência do comprovante — a contratação não ativa sozinha.
-                <strong class="text-gray-700">Nenhum plano inclui Transportes ou Virtual Tracker.</strong>
+                <strong class="text-gray-700">O CSO Courier não tem plano próprio: ele segue a elegibilidade da empresa (plano Corporativo e perfil ENTREGADOR). Nenhum plano inclui Transportes nem Virtual Tracker.</strong>
             </p>
         </div>
     </section>
     <section id="demo" class="py-20 cso-bg">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl mx-auto text-center text-white">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Comece a organizar a prova da sua frota.</h2>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Comece pela jornada no celular.</h2>
                 <p class="text-xl text-blue-50 mb-8">
-                    Cadastro no navegador, até 3 veículos grátis. Sem cartão e sem prazo de teste.
+                    Abra o CSO Courier no aparelho do motorista. A retaguarda desktop 1.0.2 fica para quem opera na sede.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href="https://cso.caracore.com.br/cadastro" rel="noopener" class="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition shadow-lg">
-                        Blindar minha frota para 2027
+                    <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition shadow-lg">
+                        <i class="fas fa-mobile-screen-button mr-3" aria-hidden="true"></i>Abrir CSO Courier no celular
                     </a>
-                    <a href="https://www.youtube.com/watch?v=QxDKWjRASsI" rel="noopener" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition">
-                        <i class="fas fa-play mr-3" aria-hidden="true"></i>Ver demonstração
+                    <a href="disponibilidade.html" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition">
+                        Baixar o desktop 1.0.2
                     </a>
                 </div>
                 <p class="text-sm text-blue-100 mt-6">
@@ -376,22 +483,23 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
                 <div>
                     <p class="text-white font-bold mb-2">Cara Core Informática</p>
-                    <p class="text-sm text-gray-400 mb-3">Auditoria operacional de frota no navegador, com o dado no sistema da própria empresa.</p>
-                    <p class="text-sm text-gray-400">Frotas Web disponível. Transportes com pacote 1.0.0 publicado. Virtual Tracker em desenvolvimento, alvo 08/11/2028.</p>
+                    <p class="text-sm text-gray-400 mb-3">CSO Courier no celular, retaguarda desktop para a operação de transporte e auditoria operacional de frota no navegador.</p>
+                    <p class="text-sm text-gray-400">CSO Courier publicado. Transportes 1.0.2 publicado (somente Windows). Frotas Web disponível. Virtual Tracker em desenvolvimento, alvo 08/11/2028.</p>
                 </div>
                 <div>
-                    <h3 class="text-white font-bold mb-3">O produto</h3>
+                    <h3 class="text-white font-bold mb-3">Os produtos</h3>
                     <ul class="space-y-2 text-sm">
-                        <li><a href="https://cso.caracore.com.br/" rel="noopener" class="hover:text-white">Frotas Web</a></li>
+                        <li><a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="hover:text-white">CSO Courier (celular)</a></li>
+                        <li><a href="https://cso.caracore.com.br/" rel="noopener" class="hover:text-white">CSO Gestão de Frotas</a></li>
+                        <li><a href="disponibilidade.html" class="hover:text-white">Transportes 1.0.2 (desktop)</a></li>
                         <li><a href="https://cso.caracore.com.br/login" rel="noopener" class="hover:text-white">Entrar</a></li>
-                        <li><a href="disponibilidade.html" class="hover:text-white">Disponibilidade</a></li>
-                        <li><a href="tecnologia.html" class="hover:text-white">Tecnologia</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="text-white font-bold mb-3">Documentação</h3>
                     <ul class="space-y-2 text-sm">
                         <li><a href="manual/" class="hover:text-white">Manual</a></li>
+                        <li><a href="tecnologia.html" class="hover:text-white">Tecnologia</a></li>
                         <li><a href="https://wiki.caracore.com.br/projeto-cso.html" rel="noopener" class="hover:text-white">Wiki do CSO</a></li>
                         <li><a href="https://www.caracore.com.br/portfolio.html#caracore-cso" rel="noopener" class="hover:text-white">Portfólio</a></li>
                         <li><a href="https://download.caracore.com.br/" rel="noopener" class="hover:text-white">Central de downloads</a></li>
@@ -421,4 +529,3 @@
 <script defer src="/assets/js/analytics.js"></script>
 </body>
 </html>
-
