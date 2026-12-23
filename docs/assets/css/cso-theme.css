@@ -40,3 +40,36 @@ li.flex { min-width: 0; }
 li.flex code { overflow-wrap: anywhere; }
 li.flex > span { min-width: 0; }
 
+/* Carrossel da família CSO (index.html#familia). As artes trazem o texto gravado
+   dentro da imagem, então a moldura é o 16/9 exato das artes e nada é cortado.
+   Sem JavaScript os quatro slides ficam empilhados: as regras de ocultação só
+   valem com a classe cso-carrossel-js, que o script acrescenta. */
+.cso-carrossel { position: relative; overflow: hidden; }
+.cso-slide { margin: 0; }
+.cso-slide-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #e8eef6; }
+.cso-slide-cap { padding: 12px 20px 14px; font-size: 0.875rem; line-height: 1.45; color: #4b5563; }
+.cso-carrossel-js .cso-slide { display: none; }
+.cso-carrossel-js .cso-slide.is-active { display: block; }
+.cso-carrossel-btn { display: none; }
+.cso-carrossel-js .cso-carrossel-btn {
+  display: grid; place-items: center;
+  position: absolute; top: 42%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.92); color: #1e3a5f; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(11, 37, 69, 0.18);
+}
+.cso-carrossel-btn:hover { background: #ffffff; }
+.cso-carrossel-ant { left: 12px; }
+.cso-carrossel-prox { right: 12px; }
+.cso-carrossel-dots { display: none; }
+.cso-carrossel-js .cso-carrossel-dots { display: flex; justify-content: center; gap: 4px; padding: 4px 0 12px; }
+.cso-dot {
+  width: 44px; height: 44px; padding: 0; border: 0; background: transparent;
+  display: grid; place-items: center; cursor: pointer;
+}
+.cso-dot::after { content: ""; width: 12px; height: 12px; border-radius: 9999px; background: #cbd5e1; transition: background 0.15s ease, transform 0.15s ease; }
+.cso-dot.is-active::after { background: var(--green); transform: scale(1.25); }
+.cso-carrossel:focus-visible, .cso-carrossel-btn:focus-visible, .cso-dot:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.cso-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .cso-dot::after { transition: none; } }
+

@@ -2,6 +2,33 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-23 - Carrossel da família CSO na vitrine (`index.html#familia`)
+
+### O que mudou
+
+1. **Carrossel de 4 ilustrações** embutido entre o herói e `#courier`: Courier, Gestão de
+   Transportes, Frotas e Família CSO (API Gateway). As artes vêm do lote
+   `cc_facebook\carrossel-cso-familia-2026-12` (1792×1024, 16:9 exato) e entraram na vitrine
+   **só como variantes leves**: WebP em 640/1024/1792 + JPEG 1024 de reserva
+   (`docs/assets/img/familia-cso/`, 16 arquivos, 1.491 KB no total; o maior peso servido a um
+   slide é 190 KB). Os PNG-mestres não entraram no repositório.
+2. **Navegação acessível**: botões anterior/próximo e indicadores gerados em
+   `docs/assets/js/carrossel-familia.js` (setas do teclado com o carrossel focado, Home/End,
+   arraste horizontal no toque, região `aria-live`, sem avanço automático). Sem JavaScript os
+   quatro slides ficam empilhados e legíveis. Alvos de toque medidos em 44×44 px a 390 px.
+3. **CTAs preservadas**: principal `https://cso.caracore.com.br/jornada/`, secundária
+   desktop 1.0.2 (`disponibilidade.html`) e apoio `https://cso.caracore.com.br/`. O QR da
+   jornada aparece pequeno (88 px, 80 px renderizados) ao lado das CTAs, fora do bloco do
+   herói. Legendas alinhadas ao plano de frota («de 3 a 50 veículos conforme o plano»), sem
+   promessa de GPS, NF-e ou Linux/ZIP na 1.0.2.
+4. **Setas em SVG inline**: o `fontawesome` vendorizado é uma subconjunto de 14 ícones sem
+   `fa-chevron-*` (e sem `fa-mobile-screen-button`, que já nascia invisivo no CTA do bloco
+   novo) — as setas do carrossel não dependem dele. Ícones ausentes do subconjunto em
+   outras seções da página são preexistência nomeada, não tocada neste lote.
+5. **Portões**: overflow horizontal **0** em 320/390/768/1280 (Chromium headless), HTML
+   balanceado, BOM **0**, CR **0**, U+FFFD **0**, `git diff --check` **rc 0**, 0 erros de
+   console, `alt` descritivo em português nos 4 slides.
+
 ## 2026-12-23 - Domínio `courier.caracore.com.br` e a vitrine das três frentes
 
 ### O que mudou
