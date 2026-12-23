@@ -2,6 +2,30 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-23 - Carrossel promovido à dobra de entrada e QR gigante reduzido a cartão de 88 px
+
+### O que mudou
+
+1. **Herói passa a só a chamada principal**: saiu a figura de QR de 240 px que ocupava a
+   coluna direita do `grid` (removido junto); a chamada — selo, H1, descrição, os dois CTAs e a
+   negação de GPS/NF-e — foi centralizada em coluna única com espaçamento apertado via
+   `.cso-hero-compact`. Nenhuma palavra do texto foi cortada.
+2. **`#familia` colada abaixo da chamada**: ordem medida no DOM — cabeçalho → herói →
+   `familia` → `courier`. Topo do carrossel medido em 805 px a 1280×720 e 791 px a 768×1024
+   (44 % da peça visível nessa dobra); fechar 100 % na dobra de 720 px exigiria cortar texto
+   do herói, o que é decisão editorial do dono, registrada aqui como aberto.
+3. **QR único da página é o cartão de 88 px** no pé do carrossel (classe `.cso-qr-card`,
+   medida fixa em CSS porque o `tailwind.css` vendorado não tem a utilitária), agora com a
+   legenda que a figura grande tinha: «Leia o QR com a câmera do celular, ou digite:
+   cso.caracore.com.br/jornada/». O ativo `courier-qr-jornada.svg` não foi tocado.
+4. **Sem regressões medidas**: overflow horizontal 0 em 320/390/768/1280 (a tabela de
+   planos excede a largura dentro do próprio invólucro `overflow-x-auto`, comportamento já
+   existente de container, não da página), alvos de toque 44×44, setas/dots/teclado/swipe e o
+   empilhamento sem JS funcionando, 0 erros de console. Os 16 arquivos de
+   `docs/assets/img/familia-cso/` e as três CTAs seguem intactos.
+5. **Correção de registro da entrada de cima**: o peso total dos 16 arquivos é
+   1.527.213 B (medido em `ls`), não «1.491 KB».
+
 ## 2026-12-23 - Carrossel da família CSO na vitrine (`index.html#familia`)
 
 ### O que mudou
@@ -10,7 +34,7 @@ Este arquivo registra alterações relevantes da loja e da documentação de pub
    Transportes, Frotas e Família CSO (API Gateway). As artes vêm do lote
    `cc_facebook\carrossel-cso-familia-2026-12` (1792×1024, 16:9 exato) e entraram na vitrine
    **só como variantes leves**: WebP em 640/1024/1792 + JPEG 1024 de reserva
-   (`docs/assets/img/familia-cso/`, 16 arquivos, 1.491 KB no total; o maior peso servido a um
+   (`docs/assets/img/familia-cso/`, 16 arquivos, 1.527.213 B no total; o maior peso servido a um
    slide é 190 KB). Os PNG-mestres não entraram no repositório.
 2. **Navegação acessível**: botões anterior/próximo e indicadores gerados em
    `docs/assets/js/carrossel-familia.js` (setas do teclado com o carrossel focado, Home/End,

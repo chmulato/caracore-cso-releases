@@ -73,3 +73,20 @@ li.flex > span { min-width: 0; }
 .cso-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { .cso-dot::after { transition: none; } }
 
+
+/* Dobra de entrada: heroi compacto (a figura de 240 px do QR saiu daqui) e
+   carrossel da familia colado abaixo da chamada. Os md: novos nao existem no
+   tailwind.css vendorado, por isso o espacamento mora aqui, nao na marca. */
+.cso-hero-compact { padding-top: 2rem; padding-bottom: 2.25rem; }
+.cso-familia-fold { padding-top: 1.5rem; padding-bottom: 3rem; }
+@media (min-width: 768px) {
+  .cso-hero-compact { padding-top: 2.5rem; padding-bottom: 2.75rem; }
+  .cso-familia-fold { padding-top: 1.75rem; padding-bottom: 3.5rem; }
+}
+
+/* Cartao discreto do QR da jornada (88 px) no pe do carrossel — unico QR da
+   página; substitui a figura grande que ficava na coluna direita do heroi. */
+.cso-qr-card { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.875rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: #ffffff; }
+.cso-qr-card img { display: block; width: 88px; height: 88px; }
+.cso-qr-card-txt { font-size: 0.75rem; line-height: 1.35; color: #6b7280; text-align: left; }
+.cso-qr-url { display: block; margin-top: 0.25rem; font-size: 0.6875rem; color: #9ca3af; word-break: break-all; }
