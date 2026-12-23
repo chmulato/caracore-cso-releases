@@ -50,9 +50,9 @@ Este arquivo registra alterações relevantes da loja e da documentação de pub
 
 ### Números e portões
 
-- **Base**: `25664aa` (o `HEAD` da perna anterior, já publicado). **Diff**: **7** caminhos,
-  **+158/−31** no total — **4** páginas, **1** asset novo, `AGENTS.md` **+2/−0** (regras **9** e
-  **10**) e este bloco.
+- **Base**: `25664aa` (o `HEAD` da perna anterior, já publicado). **Diff** contra a base,
+  somando os **7** caminhos (**4** páginas, **1** asset novo, `AGENTS.md` **+2/−0** com as regras
+  **9** e **10**, e este bloco): **+159/−31**, medido com `git diff --numstat 25664aa HEAD`.
 - **Por arquivo** (linhas | bytes): `docs/index.html` **+21/−10** (689 → **700** linhas,
   62.411 → **64.470 B**), `docs/tecnologia.html` **+11/−12** (240 → **239**, 25.047 → **25.158 B**),
   `docs/disponibilidade.html` **+6/−6** (331, 31.525 → **32.204 B**), `docs/canal-feedback.html`
