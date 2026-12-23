@@ -1,5 +1,5 @@
 /* Carrossel da família CSO (index.html#familia) — incremento progressivo:
-   sem este script os quatro slides ficam empilhados e legíveis.
+   sem este script os cinco slides ficam empilhados e legíveis.
    Navegação: botões anterior/próximo, indicadores, setas do teclado
    (esquerda/direita, Home/End com o carrossel focado) e gesto de arrastar
    na horizontal no toque. Não há avanço automático. */

@@ -2,6 +2,67 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-23 - Quinto slide da Amarelinha no carrossel `#familia`
+
+### O que mudou
+
+1. **O carrossel passa de 4 para 5 ilustrações**: entrou o slide da **Amarelinha** logo depois do
+   slide «Família CSO», com `data-titulo="Amarelinha: etapas até o Céu"`,
+   `aria-label="5 de 5 — Amarelinha"`, `<picture>` no mesmo contrato das irmãs (três candidatos
+   `640w/1024w/1792w` + o mesmo `sizes`), `alt` de **397** caracteres descrevendo o tabuleiro com o
+   CÉU em arco, a célula 3 destacada e o salto pontilhado da 3 para a 4, e legenda de **243**
+   caracteres no vocabulário canônico: cada célula é um registro confirmado, o traço entre células é
+   o trecho sem sinal — nada medido, nada em fila, confirmação na parada seguinte. A involução passou
+   a dizer «cinco ilustrações» e os quatro contadores antigos subiram de `N de 4` para `N de 5`.
+2. **O padrão de derivação foi recuperado por calibração, não por suposição**: reencodando os
+   quatro mestres do lote (`C:\Users\chmul\Downloads\cc_facebook\carrossel-cso-familia-2026-12\`)
+   contra os **16** arquivos já commitados das slides 01–04, a receita bate **16/16 byte a byte** —
+   WebP `quality=80, method=6`; o `-1792.webp` é o mestre **sem redimensionar** (1792×1024); o
+   `-1024.webp` e o `-640.webp` são `resize((w, w*9//16), LANCZOS)` — ou seja, a casa **achata 7:4 em
+   16:9** (1.024×576 e 640×360), que é exatamente o `aspect-ratio: 16 / 9` do `.cso-slide-img`; o
+   JPEG de reserva é `resize((1024,576), LANCZOS)` + `quality=80, progressive=True`. As quatro
+   variantes novas: `-1792.webp` **51.516 B**, `-1024.webp` **26.264 B**, `-640.webp` **15.078 B**,
+   `-1024.jpg` **47.653 B** — **140.511 B** somados. Ficam menores que as das slides 01–04 (36,8 a
+   189,6 KB por largura) porque a arte é vetorial chapada, **não** porque o parâmetro mudou.
+3. **O arquivo mestre não foi tocado**: `cso_carrossel_05_amarelinha.png` **879.797 B**,
+   **1792×1024**, sha256 `74d8735f780db94b0bcdabdc4892c1a5215e7ce80ee925301bd6dd08d7db12ab`
+   conferido **antes e depois** da geração, com o mesmo `mtime`. A cópia espelho da matriz
+   (`caracore-site/vibe_images/cso_carrossel_05_amarelinha_1798065507668_0b7587fa.png`) também tem os
+   mesmos **879.797 B**.
+4. **Nenhuma linha de lógica do carrossel mudou**: `docs/assets/js/carrossel-familia.js` gera
+   indicadores, status e limites a partir de `slides.length` (linhas **20–24** e **43**), então o
+   quinto slide aparece sozinho; o único toque no arquivo foi o comentário de cabeçalho, que dizia
+   «os quatro slides ficam empilhados» e passou a «os cinco» (**1/1**).
+5. **Altura do bloco azul e do carrossel preservadas por medida, não por promessa** (Chromium,
+   arquivo local, A/B contra a base `10dee72`): altura do `.cso-carrossel` **411 / 410 / 527 / 631 px**
+   em 320 / 390 / 768 / 1280 — **idêntica** à da base nos quatro pontos, inclusive com o slide 5
+   ativo; altura de `#familia` **2.571 / 2.181 / 1.749 / 1.765 px**, também **idêntica**; o topo de
+   `#passos` seguiu em 5.754 (320) e 4.948 (390). Indicadores **4 → 5**, quatro cliques em
+   «Próxima ilustração» pousam no slide 5, o `currentSrc` escolhido é o `-640.webp` a 320/390 e o
+   `-1024.webp` a 768/1280 com `complete=true`, `Home`/`End`/seta/`anterior` continuam funcionando e
+   os slides não ativos permanecem `display:none`. Cartão do QR **88×88** apontando para
+   `https://cso.caracore.com.br/jornada/`, cor da legenda `rgb(75,85,99)`/14 px e overflow horizontal
+   **0** nas quatro larguras.
+6. **Rótulos e prazos continuam fora**: `Virtual Tracker`, `Virtual Check`, `08/11/2028`,
+   «alvo conjunto», «instalar app» e `cso-transp.caracore` seguem com **0** ocorrências nas quatro
+   páginas, inclusive dentro do bloco novo. A linha «Quatro frentes que conversam entre si» do
+   parágrafo do herói **não** foi mexida de propósito: a quinta ilustração é o **caminho** que liga
+   as frentes, não uma frente nova — e o texto pesa na altura do bloco azul.
+7. **Portões**: bateria nova do lote **99 verdes × 0 vermelhos**; controle negativo na base
+   `10dee72` **66 × 20**, com os **20** vermelhos sendo exatamente os dentes do slide 5 (contagem,
+   `data-titulo`, os cinco `aria-label`, os quatro arquivos e o comentário do script); bateria da
+   Amarelinha do lote anterior **55 × 0** (sem regressão); grade de 20 células **17 × 3**, com os
+   **3** vermelhos **os mesmos da base** (tabela dentro de contêiner com rolagem horizontal em
+   `index` 320/390 e `tecnologia` 320). Higiene: CR **0**, BOM **0**, U+FFFD **0**, tags balanceadas
+   (pilha vazia), JSON-LD parseável, `git diff --check` **rc 0**. Escopo provado por sha256 contra a
+   base: **9** caminhos byte a byte idênticos (`tecnologia/disponibilidade/canal-feedback`,
+   `sitemap.xml`, `robots.txt`, `CNAME`, o SVG do QR, `cso-theme.css`, `tailwind.css`); só
+   `docs/index.html` (**+13/−5**, 66.039 B, 708 linhas) e o comentário do script mudaram, mais os
+   **4** ativos novos. `sitemap.xml` segue com **5** `<loc>` e **5** `<lastmod>2026-12-23` — ativos de
+   imagem não entram no índice. **0** etiqueta, **0** release, **0** binário de produto, **0**
+   workflow disparado, nenhuma chave lida, `E:\CC_KEYS` intocado, canal `transporte` não consultado
+   nesta passada, `caracore-cso-quarkus` intocado.
+
 ## 2026-12-23 - Amarelinha no lugar dos rótulos legados e o laudo corrigido
 
 ### O que mudou
