@@ -2,6 +2,31 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-23 - Carrossel entra no bloco azul do herói: uma seção só na entrada
+
+### O que mudou
+
+1. **Uma seção, um bloco azul**: `#familia` deixou de ser seção própria e virou a metade de
+   baixo do herói — o `id` passou para a seção `portal-hero` e a ordem medida no DOM é
+   `familia` → `courier` → `jornada`. Carrossel, título «A família CSO inteira», nota de
+   elegibilidade, ligacao de apoio e cartao do QR de 88 px moram no mesmo gradiente, sem barra
+   lateral e sem duplicar seçao. O titulo e a sinopse passaram a branco/`blue-100` sobre o azul.
+2. **CTAs sem duplicata**: dentro do azul ficaram uma jornada, uma «Baixar o desktop 1.0.2» e
+   uma «Conhecer o CSO Gestão de Frotas» (saiu a fileira repetida da seçao antiga). Legenda do
+   cartao do QR: «Aponte a câmera do celular, ou digite: cso.caracore.com.br/jornada/».
+3. **Contraste medido, nao presumido**: o pe do bloco assenta em faixa translucida
+   `.cso-familia-band` (`rgba(11,37,69,.45)`); razoes amostradas no ponto real de cada texto
+   sobre as paradas do gradiente: **7,16 a 9,58:1** (piso AA 4,5). As utilidades novas
+   (`md:flex-row`, `mt-10`, 88 px) nao existem no `tailwind.css` vendorado e viraram classes
+   nomeadas em `cso-theme.css`.
+4. **Dobra fechada no desktop**: com a fusao o topo do carrossel caiu de 805 px para **697 px**
+   a 1280×720 — entra na primeira tela. A 390×844 o topo mede 1034 px: no celular a chamada do
+   herói ainda ocupa a dobra, e enxugar esse texto segue decisao editorial do dono.
+5. **Sem regressoes**: overflow horizontal 0 em 320/390/768/1280, alvos de toque 44×44,
+   setas/dots/teclado/swipe e empilhamento sem JS funcionando, 0 erros de console, QR exatamente
+   88×88 px. Os 16 arquivos de `docs/assets/img/familia-cso/` e o `courier-qr-jornada.svg` nao
+   foram tocados. A entrada de cima («colada abaixo da chamada») fica como registro datado.
+
 ## 2026-12-23 - Carrossel promovido à dobra de entrada e QR gigante reduzido a cartão de 88 px
 
 ### O que mudou

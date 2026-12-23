@@ -78,11 +78,16 @@ li.flex > span { min-width: 0; }
    carrossel da familia colado abaixo da chamada. Os md: novos nao existem no
    tailwind.css vendorado, por isso o espacamento mora aqui, nao na marca. */
 .cso-hero-compact { padding-top: 2rem; padding-bottom: 2.25rem; }
-.cso-familia-fold { padding-top: 1.5rem; padding-bottom: 3rem; }
+.cso-familia { margin-top: 2.5rem; }
 @media (min-width: 768px) {
   .cso-hero-compact { padding-top: 2.5rem; padding-bottom: 2.75rem; }
-  .cso-familia-fold { padding-top: 1.75rem; padding-bottom: 3.5rem; }
+  .cso-familia { margin-top: 3rem; }
 }
+/* Faixa do pe do bloco azul: escurece o gradiente atras da nota e do cartao,
+   onde texto pequeno claro nao alcancaria 4.5:1 sobre a parada clara. */
+.cso-familia-band { margin-top: 1.5rem; padding: 1.25rem 1rem; border-radius: 0.75rem; background: rgba(11, 37, 69, 0.45); }
+.cso-familia-foot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; }
+@media (min-width: 768px) { .cso-familia-foot { flex-direction: row; } }
 
 /* Cartao discreto do QR da jornada (88 px) no pe do carrossel — unico QR da
    página; substitui a figura grande que ficava na coluna direita do heroi. */
