@@ -2,6 +2,75 @@
 
 Este arquivo registra alterações relevantes da loja e da documentação de publicação.
 
+## 2026-12-23 - Funil em quatro passos antes de pedir acesso
+
+### O que mudou
+
+1. **A trilha entra antes da parede de senha**: a seção `#jornada` trocou os três passos antigos
+   por **«Como funciona na prática» — Passo 1 a Passo 4**, com `id="passos"` no cabeçalho interno e
+   **4** cartões `article.cso-step.step-box`. Passo 1 baixa e instala a retaguarda **1.0.2**
+   (somente Windows; **Linux fica na 1.0.1**), com ponteiro para `disponibilidade.html` e para o
+   `manual/`. Passo 2 abre e arma a conta da empresa no CSO Frotas (cadastro sem cartão, plano
+   **Corporativo** libera o celular) e a base operacional. Passo 3 cadastra veículos com a
+   **etiqueta QR gerada no painel**, o login do entregador com perfil **ENTREGADOR** vinculado ao
+   motorista, e os clientes e entregas da rota. Passo 4 é a **bipagem**: entra com a conta da
+   empresa, aceita o termo, bipa o QR do veículo, confirma a posse, check-in com hodômetro,
+   check-out fecha o turno e o delta em km sai no histórico e no CSV.
+2. **Nova hierarquia de CTA**: primário **«Ver passo a passo e baixar (1.0.2)», ancorado em
+   `#jornada`** (herói e cabeçalho); secundário **«Já tenho conta da empresa — abrir /jornada/»** com
+   o cartão `.cso-qr-card` de **88×88** ao lado; apoio para **CSO Frotas** em
+   `https://cso.caracore.com.br/` («de 3 a 50 veículos conforme o plano, contratado à parte ou
+   junto»). O cabeçalho passou de **1** botão de acesso para **3** (Entrar, Ver passo a passo,
+   Baixar 1.0.2), e o bloco final `#demo` reescreveu a mesma ordem.
+3. **Bipagem como produto, não como detalhe**: o verbo «lê o QR» virou **«bipa o QR»** no herói,
+   no `meta description`, no `og:description`, no `twitter:description` e no JSON-LD, e o primeiro
+   cartão de `#courier` foi retitulado **«Bipagem do veículo: check-in e check-out»** nomeando a
+   etiqueta do veículo. O ícone morto `fa-qrcode` (fora do subset vendorizado) saiu do cartão e
+   entrou um **SVG inline** de **5** formas, o que baixou de **4** para **3** os ícones fora do
+   subset nesta página.
+4. **`HowTo` no JSON-LD**: o `@graph` passou de **5** para **6** nós — `HowTo` com **4**
+   `HowToStep` espelhando a trilha, cada um com a URL do degrau real (`disponibilidade.html`,
+   `cso.caracore.com.br/`, `#passos`, `cso.caracore.com.br/jornada/`). `totalTime` foi **cortado do
+   rascunho** por não haver medição de tempo de implantação.
+5. **Correção de fato contra o brief**: o Passo 4 pedia «registra as entregas na tela do
+   entregador». Lido no `/js/cso-jornada-pwa.js` publicado (**12.472 B**), o componente expõe
+   **4** endpoints (`/jornada/veiculo`, `/jornada/confirmar`, `/jornada/checkin`,
+   `/jornada/checkout`) e o vocabulário `odometroInicio`/`odometroFim`/`kmRodados` — **não** há
+   baixa de entrega. A trilha então diz posse, turno, hodômetro e CSV, e o **cartão de honestidade**
+   colado à trilha afirma que a baixa de cada entrega bipada **ainda não está liberada e não tem
+   data confirmada**.
+6. **O que ficou igual**: `0` ocorrências de «não inclui» e de `cso-transp.caracore` nas quatro
+   páginas, o carrossel `#familia` do bloco azul (**41** ocorrências de `familia`, igual ao `HEAD`),
+   **1** `<h1>`, `sitemap.xml` com **5** `<loc>` e **5** `<lastmod>` em 2026-12-23 (já correntes),
+   `robots.txt`, `CNAME` e os assets intocados. Suporte técnico segue **opcional**, **R$ 79,90/mês**,
+   por escrito e em horário comercial, sem 24 h nem desenvolvimento sob encomenda.
+
+### Números e portões
+
+- **Base**: o pedido nomina `f49217e`; o `HEAD` real era **`9e4d129`** (três commits adiante, já
+  publicados), e o lote foi construído sobre ele.
+- **Diff**: **3** caminhos — `docs/index.html` **+97/−33** (**624 → 688** linhas, **55.585 →
+  62.411 B**), `AGENTS.md` **+2/−1** (regra **2** reescrita e regra **8** nova) e este bloco do
+  `CHANGELOG.md`.
+- **Fatos preservados** (HEAD | agora): `1.0.2` **18 | 25**, `1.0.1` **3 | 5**, hodômetro **6 | 8**,
+  CSV **2 | 4**, `Corporativo` **9 | 10**, `ENTREGADOR` **5 | 6**, «de 3 a 50 veículos» **4 | 5**,
+  `CSO Jornada` **1 | 1**, «12 h» **2 | 2**, «não salva dado» **1 | 1**, `08/11/2028` **2 | 2**,
+  `cso-qr-card` **2 | 2**, `id="jornada"` **1 | 1**.
+- **Estaticamente**: **35 verdes x 0 vermelhos** — stack de tags balanceado nas **4** páginas,
+  JSON-LD parseável, CR **0** / BOM **0** / U+FFFD **0**, **0** classe inerte nova
+  (`mt-3` foi medido ausente no `tailwind.css` vendorizado e trocado por `mt-4`), **0** ícone novo
+  fora do subset.
+- **No Chromium** (headless local, 4 páginas x 320/390/768/1024/1280 = **20** células):
+  **overflow-x 0** em todas, **0** imagem quebrada, **1** `<h1>`, QR do herói **88×88**, `#passos`
+  presente só no lado novo, cabeçalho sem estouro a **1024**. Os **13** (`index`) e **15**
+  (`tecnologia`) ofensores de 320/390 px estão **todos dentro de contêiner com rolagem horizontal**
+  (as tabelas de mídia), **0** fora da rolha — e o **A/B contra o `HEAD` é idêntico**:
+  **17 verdes x 3 vermelhas** dos dois lados, nas mesmas células.
+- **Proteções**: **0** `git add -A`, **0** `--force`, **0** etiquetas, **0** releases, **0** binário
+  tocado, **0** workflow disparado, nenhuma chave lida, `E:\` nunca acessado; nenhum registro datado
+  anterior reescrito — aqui só entram a linha nova do changelog e a regra nova do `AGENTS.md`.
+
+
 ## 2026-12-23 - Copy de venda afirmativa e os três CTAs na vitrine do Courier
 
 ### O que mudou

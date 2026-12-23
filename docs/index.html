@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSO Courier — a jornada do motorista por QR no celular · Cara Core CSO</title>
-    <meta name="description" content="CSO Courier: controle de jornada e confirmação de posse do veículo e da carga pela coparticipação do entregador no celular, por QR, sem hardware instalado. Abre no navegador, somente online. Retaguarda CSO Gestão de Transportes 1.0.2 (Windows). Gestão de frota avulsa no CSO Frotas, de 3 a 50 veículos.">
+    <meta name="description" content="CSO Courier: controle de jornada e confirmação de posse do veículo e da carga pela coparticipação do entregador no celular, por QR, sem hardware instalado. O caminho tem quatro passos — instalar a retaguarda CSO Gestão de Transportes 1.0.2 (Windows), abrir a conta da empresa, cadastrar entregadores e bipar no navegador, somente online. Gestão de frota avulsa no CSO Frotas, de 3 a 50 veículos.">
     <meta name="keywords" content="CSO Courier, jornada do motorista por QR, PWA instalável, check-in e check-out, CSO Gestão de Transportes 1.0.2, gestão de frota, custo por km, abastecimento, frota PME">
     <meta name="author" content="Cara Core Informática">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://courier.caracore.com.br/">
     <meta property="og:title" content="CSO Courier — a jornada do motorista por QR no celular">
-    <meta property="og:description" content="Sem instalar hardware no veículo: o entregador lê o QR, abre e fecha a jornada no próprio celular, e a empresa fica com o controle de turno e a posse da carga confirmada. Abre no navegador, somente online. Retaguarda CSO Gestão de Transportes 1.0.2 para Windows.">
+    <meta property="og:description" content="Sem instalar hardware no veículo: o entregador bipa o QR, abre e fecha a jornada no próprio celular, e a empresa fica com o controle de turno e a posse da carga confirmada. Comece pela retaguarda CSO Gestão de Transportes 1.0.2 para Windows — o passo a passo está na página. Abre no navegador, somente online.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://courier.caracore.com.br/">
     <meta property="og:locale" content="pt_BR">
@@ -20,7 +20,7 @@
     <meta property="og:site_name" content="CaraCore CSO">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CSO Courier — a jornada do motorista por QR no celular">
-    <meta name="twitter:description" content="O entregador lê o QR do veículo e abre e fecha a jornada no próprio celular: controle de turno e posse da carga confirmada, sem hardware instalado. Somente online.">
+    <meta name="twitter:description" content="O entregador bipa o QR do veículo e abre e fecha a jornada no próprio celular: controle de turno e posse da carga confirmada, sem hardware instalado. O caminho começa na retaguarda 1.0.2 para Windows, em quatro passos. Somente online.">
     <meta name="twitter:image" content="https://courier.caracore.com.br/assets/img/cso_og_1200x630.png">
     <meta name="theme-color" content="#0b2545">
     <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
@@ -51,7 +51,7 @@
           "@type": "WebApplication",
           "name": "CaraCore CSO Courier",
           "url": "https://cso.caracore.com.br/jornada/",
-          "description": "Início e fim de jornada do motorista por QR, direto no navegador do celular, somente online. O entregador entra com a conta da empresa, lê o QR do veículo e registra check-in e check-out com o hodômetro pré-carregado: a empresa fica com o controle de jornada e a confirmação de posse do veículo e da carga pela coparticipação de quem dirige, sem hardware instalado. Requer plano Corporativo e perfil ENTREGADOR. Não guarda dado de negócio no aparelho.",
+          "description": "Início e fim de jornada do motorista por QR, direto no navegador do celular, somente online. O entregador entra com a conta da empresa, bipa o QR do veículo e registra check-in e check-out com o hodômetro pré-carregado: a empresa fica com o controle de jornada e a confirmação de posse do veículo e da carga pela coparticipação de quem dirige, sem hardware instalado. Requer conta da empresa em plano Corporativo e perfil ENTREGADOR vinculado ao motorista; sem esse vínculo, a jornada não tem turno para abrir. Não guarda dado de negócio no aparelho.",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Android, iOS e qualquer sistema com navegador (PWA instalável)",
           "browserRequirements": "Requer conexão com a internet; o cache do aparelho guarda apenas arquivos estáticos.",
@@ -130,6 +130,44 @@
               }
             }
           ]
+        },
+        {
+          "@type": "HowTo",
+          "@id": "https://courier.caracore.com.br/#passos",
+          "name": "Como colocar o CSO Courier para funcionar, do escritório ao celular do entregador",
+          "description": "Quatro passos: instalar a retaguarda CSO Gestão de Transportes 1.0.2 no computador da empresa, abrir e armar a conta da empresa, cadastrar entregadores e veículos com a etiqueta QR, e rodar a jornada no navegador do celular por bipagem do QR do veículo.",
+          "inLanguage": "pt-BR",
+          "url": "https://courier.caracore.com.br/#passos",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Baixar e instalar a retaguarda",
+              "text": "Instalar o CSO Gestão de Transportes 1.0.2 no computador da sede. Ambiente de execução embutido no instalador; mídia somente Windows, Linux fica na 1.0.1.",
+              "url": "https://courier.caracore.com.br/disponibilidade.html"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Cadastrar a empresa e armar a base",
+              "text": "Abrir a conta da empresa no CSO Gestão de Frotas, sem pedir cartão, e cadastrar centro de distribuição, tabela de preço e tipos de veículo na retaguarda. O plano Corporativo é o que libera o celular de quem dirige.",
+              "url": "https://cso.caracore.com.br/"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Cadastrar entregadores, veículos e a carga da rota",
+              "text": "Cadastrar os veículos e gerar a etiqueta com o QR de cada um no painel; criar o login do entregador com perfil ENTREGADOR vinculado ao motorista; lançar os clientes e as entregas do dia.",
+              "url": "https://courier.caracore.com.br/#passos"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Bipar o QR e rodar a jornada no celular",
+              "text": "No navegador do celular do entregador, pela sessão da empresa: bipar o QR do veículo, confirmar a posse, fazer o check-in com o hodômetro e fechar o turno no check-out. Sem app de loja e sem hardware instalado no veículo.",
+              "url": "https://cso.caracore.com.br/jornada/"
+            }
+          ]
         }
       ]
     }
@@ -162,8 +200,11 @@
                     <a href="#frotas" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">Gestão de Frotas</a>
                     <a href="disponibilidade.html" class="text-sm text-gray-700 hover:text-blue-700 font-medium transition">Disponibilidade</a>
                     <a href="https://cso.caracore.com.br/login" rel="noopener" class="cta-link text-sm font-medium transition">Entrar</a>
-                    <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="cta-btn text-white px-5 py-2 rounded-lg font-semibold hover:shadow-lg transition text-center">
-                        Abrir jornada no celular
+                    <a href="#jornada" class="cta-btn text-white px-5 py-2 rounded-lg font-semibold hover:shadow-lg transition text-center">
+                        Ver passo a passo
+                    </a>
+                    <a href="disponibilidade.html" class="cta-btn text-white px-5 py-2 rounded-lg font-semibold hover:shadow-lg transition text-center">
+                        Baixar 1.0.2
                     </a>
                 </div>
                 <button id="mobile-menu-button" class="lg:hidden text-gray-700" aria-label="Abrir menu" aria-expanded="false"><i class="fas fa-bars text-2xl"></i></button>
@@ -180,16 +221,16 @@
                 </h1>
                 <p class="text-lg text-blue-50 mb-6">
                     A empresa fica com o controle de jornada e com a confirmação de posse do veículo e da carga pela
-                    coparticipação do entregador: ele lê o QR do veículo, abre o turno no check-in e fecha no check-out
+                    coparticipação do entregador: ele bipa o QR do veículo, abre o turno no check-in e fecha no check-out
                     com o hodômetro já carregado. Roda no aparelho dele, no navegador, em carro, moto, van ou ônibus —
                     inclusive veículo próprio, sem instalar rastreador nem central de vigilância no veículo.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition shadow-lg">
-                        <svg class="mr-3" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Abrir jornada no celular
+                    <a href="#jornada" class="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition shadow-lg">
+                        <svg class="mr-3" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h3M4 12h3M4 18h3"/><rect x="10" y="3.5" width="10" height="17" rx="2.5"/><path d="M13.5 8.5h3M13.5 12.5h3"/></svg>Ver passo a passo e baixar (1.0.2)
                     </a>
-                    <a href="disponibilidade.html" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition">
-                        Baixar retaguarda Windows (1.0.2)
+                    <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition">
+                        Já tenho conta da empresa — abrir /jornada/
                     </a>
                 </div>
                 <div class="mt-6 flex justify-center">
@@ -200,9 +241,12 @@
                     </span>
                 </div>
                 <p class="mt-4 text-sm text-blue-100 max-w-2xl mx-auto">
-                    Sem instalar app · operação online-only. A retaguarda é somente Windows; Linux continua na 1.0.1.
-                    Jogo limpo: a conta abre sem pedir cartão e sem trial que cobra sozinho, e o suporte técnico é
-                    opcional — <strong class="text-white">R$ 79,90/mês</strong> combinado direto com a Cara Core.
+                    A tela do celular pertence à conta da empresa: sem o vínculo criado por ela, o
+                    <strong class="text-white">/jornada/</strong> não tem jornada para abrir. O caminho completo está nos
+                    quatro passos abaixo. Sem instalar app · operação online-only · a retaguarda é somente Windows,
+                    Linux continua na 1.0.1. Jogo limpo: a conta abre sem pedir cartão e sem trial que cobra sozinho, e
+                    o suporte técnico é opcional — <strong class="text-white">R$ 79,90/mês</strong> combinado direto com
+                    a Cara Core.
                 </p>
             </div>
             <div class="cso-familia max-w-4xl mx-auto">
@@ -269,9 +313,9 @@
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                 <article class="rounded-2xl border border-gray-100 p-6 bg-gray-50">
-                    <i class="fas fa-qrcode cso-accent text-2xl mb-4" aria-hidden="true"></i>
-                    <h3 class="font-bold text-gray-900 mb-2">Check-in e check-out por QR</h3>
-                    <p class="text-sm text-gray-600">O motorista lê o QR do veículo e a jornada abre. Sem QR à mão, a lista de veículos da empresa e a placa servem de alternativa.</p>
+                    <svg class="cso-accent mb-4" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 17h1M17 21h4v-4"/></svg>
+                    <h3 class="font-bold text-gray-900 mb-2">Bipagem do veículo: check-in e check-out</h3>
+                    <p class="text-sm text-gray-600">O entregador bipa o QR da etiqueta do veículo e a jornada abre com o check-in. Sem QR à mão, a lista de veículos da empresa e a placa servem de alternativa.</p>
                 </article>
                 <article class="rounded-2xl border border-gray-100 p-6 bg-gray-50">
                     <i class="fas fa-gauge cso-accent text-2xl mb-4" aria-hidden="true"></i>
@@ -322,17 +366,18 @@
 
     <section id="jornada" class="py-16 md:py-20 bg-gray-50">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Como funciona no celular</h2>
-                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Três passos, do link à jornada fechada.</p>
+            <div id="passos" class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Como funciona na prática</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Passo 1 a Passo 4 — da retaguarda no escritório até a bipagem no celular de quem dirige.</p>
             </div>
-            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="grid sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
                 <article class="cso-step step-box">
                     <div class="flex items-start">
                         <span class="step-number" aria-hidden="true">1</span>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Abra o link no celular</h3>
-                            <p class="text-sm text-gray-600">Abra o endereço da jornada no navegador do celular — o mesmo que está no QR desta página, ou digite-o à mão. Não precisa instalar nada para usar. Se preferir a tela inteira, o navegador oferece a opção de instalar: o app se chama <strong>CSO Jornada</strong>.</p>
+                            <h3 class="font-bold text-gray-900 mb-2">Baixar e instalar a retaguarda</h3>
+                            <p class="text-sm text-gray-600">Comece pelo computador da sede: baixe o <strong class="text-gray-900">CSO Gestão de Transportes 1.0.2</strong> e instale. O ambiente de execução já vem dentro do instalador, e os dados do operador ficam na pasta indicada no primeiro arranque. A 1.0.2 publica mídia <strong class="text-gray-900">somente Windows</strong>; quem opera Linux fica na <strong class="text-gray-900">1.0.1</strong>, a última com pacote Linux.</p>
+                            <p class="text-sm mt-2"><a href="disponibilidade.html" class="text-blue-700 underline hover:text-blue-800">Mídias, tamanhos e SHA-256 da 1.0.2</a> · <a href="manual/" class="text-blue-700 underline hover:text-blue-800">manual de instalação</a></p>
                         </div>
                     </div>
                 </article>
@@ -340,8 +385,9 @@
                     <div class="flex items-start">
                         <span class="step-number" aria-hidden="true">2</span>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Entre com a conta da empresa</h3>
-                            <p class="text-sm text-gray-600">O acesso exige perfil ENTREGADOR numa empresa com plano Corporativo. O motorista aceita o termo de ciência e só então os veículos da empresa aparecem.</p>
+                            <h3 class="font-bold text-gray-900 mb-2">Cadastrar a empresa e armar a base</h3>
+                            <p class="text-sm text-gray-600">A conta da empresa nasce no <strong class="text-gray-900">CSO Gestão de Frotas</strong> — o mesmo endereço da jornada. O cadastro abre sem pedir cartão, e é o plano <strong class="text-gray-900">Corporativo</strong> que libera o celular de quem dirige. Na retaguarda você arma a base da operação: centro de distribuição, tabela de preço e tipos de veículo.</p>
+                            <p class="text-sm text-gray-500 mt-2">A jornada no celular não é cadastro avulso: sem a conta da empresa, não há turno para abrir.</p>
                         </div>
                     </div>
                 </article>
@@ -349,11 +395,25 @@
                     <div class="flex items-start">
                         <span class="step-number" aria-hidden="true">3</span>
                         <div>
-                            <h3 class="font-bold text-gray-900 mb-2">Abra e feche a jornada</h3>
-                            <p class="text-sm text-gray-600">Leia o QR do veículo — ou escolha pela lista e pela placa —, faça o check-in com o hodômetro carregado e feche com o check-out. O gestor acompanha a jornada aberta no painel.</p>
+                            <h3 class="font-bold text-gray-900 mb-2">Cadastrar entregadores e a carga da rota</h3>
+                            <p class="text-sm text-gray-600">No painel, cadastre os veículos e gere a <strong class="text-gray-900">etiqueta com o QR de cada um</strong>; crie o login do entregador com perfil <strong class="text-gray-900">ENTREGADOR</strong> e vincule-o ao motorista. Na retaguarda, entre com os clientes e as entregas do dia: o que sai, para onde e por quanto.</p>
+                            <p class="text-sm text-gray-500 mt-2">Serve frota própria do entregador e frota mista — o QR é do veículo, não de um aparelho fixo.</p>
                         </div>
                     </div>
                 </article>
+                <article class="cso-step step-box">
+                    <div class="flex items-start">
+                        <span class="step-number" aria-hidden="true">4</span>
+                        <div>
+                            <h3 class="font-bold text-gray-900 mb-2">Bipar e rodar a jornada no celular</h3>
+                            <p class="text-sm text-gray-600">No celular do entregador: ele entra com a conta da empresa, aceita o termo de ciência, <strong class="text-gray-900">bipa o QR do veículo</strong> (ou escolhe pela lista e pela placa), confirma a posse e faz o check-in com o hodômetro já carregado. O check-out fecha o turno e o delta em km aparece no histórico e na saída em CSV, enquanto o gestor acompanha a jornada aberta no painel.</p>
+                            <p class="text-sm text-gray-500 mt-2">PWA <strong class="text-gray-700">online-only</strong> pela sessão da empresa, sem app de loja e sem hardware instalado no veículo. Se preferir a tela inteira, o navegador oferece a opção de instalar: o app se chama <strong class="text-gray-700">CSO Jornada</strong>.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="max-w-3xl mx-auto mt-8 bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                <p class="text-sm text-gray-600"><strong class="text-gray-900">O que o Passo 4 cobre hoje:</strong> posse do veículo, turno aberto e fechado, hodômetro e histórico por motorista, com saída em CSV. A <strong class="text-gray-900">baixa de cada entrega bipada na tela do entregador</strong> ainda não está liberada e não tem data confirmada — hoje o despacho e a conferência das entregas acontecem na retaguarda do Passo 1. Quem precisa de prova de entrega assinada continua com o processo da própria empresa.</p>
             </div>
             <p class="text-center text-sm text-gray-500 mt-8 max-w-2xl mx-auto">
                 Tudo no mesmo endereço do CSO Gestão de Frotas, com a mesma conta: <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="underline text-blue-700 hover:text-blue-800">cso.caracore.com.br/jornada/</a>.
@@ -550,19 +610,23 @@
     <section id="demo" class="py-20 cso-bg">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl mx-auto text-center text-white">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Comece pela jornada no celular.</h2>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Comece pelo Passo 1: a retaguarda no escritório.</h2>
                 <p class="text-xl text-blue-50 mb-8">
-                    Comece pelo celular do motorista: a jornada abre no navegador, sem instalar nada. A retaguarda 1.0.2 fica para quem opera o despacho na sede.
+                    Instale o CSO Gestão de Transportes 1.0.2, arme a base da operação e deixe a bipagem pronta para o
+                    celular do entregador. Quem já tem a conta da empresa aberta vai direto à jornada.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                    <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition shadow-lg">
-                        <svg class="mr-3" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Abrir jornada no celular
-                    </a>
-                    <a href="disponibilidade.html" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition">
+                    <a href="disponibilidade.html" class="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition shadow-lg">
                         Baixar retaguarda Windows (1.0.2)
+                    </a>
+                    <a href="https://cso.caracore.com.br/jornada/" rel="noopener" class="inline-flex items-center justify-center border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition">
+                        Já tenho conta da empresa — abrir /jornada/
                     </a>
                 </div>
                 <p class="text-sm text-blue-100 mt-6">
+                    Só a frota, sem entrega por QR? <a href="https://cso.caracore.com.br/" rel="noopener" class="underline hover:text-white">CSO Gestão de Frotas</a> — de 3 a 50 veículos conforme o plano, contratado à parte ou junto com o Courier.
+                </p>
+                <p class="text-sm text-blue-100 mt-4">
                     Sem instalar app · operação online-only · suporte técnico opcional, direto com a Cara Core.
                     <a href="canal-feedback.html" class="underline hover:text-white">Escreva pelo canal da loja</a> — atendemos por escrito, em horário comercial.
                 </p>
